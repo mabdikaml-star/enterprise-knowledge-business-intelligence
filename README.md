@@ -1,4 +1,21 @@
 # Enterprise Knowledge & Business Intelligence System (EKBI)
+## 🌐 Live demo
+
+EKBI runs on Render and starts automatically — no download or setup needed.
+
+**URL:** https://ekbi.onrender.com
+
+Sign in with a demo account (fictional company, seeded sample data):
+
+| Role | Email | Password |
+|---|---|---|
+| Administrator | `aisha.kamal@kamal.co.za` | `KamalAdmin@2026` |
+| Management | `thabo.mokoena@kamal.co.za` | `KamalManage@2026` |
+| Analyst | `lerato.molefe@kamal.co.za` | `KamalAnalyst@2026` |
+| Sales | `naledi.khumalo@kamal.co.za` | `KamalStaff@2026` |
+| Warehouse | `pieter.botha@kamal.co.za` | `KamalStaff@2026` |
+
+> Demo credentials for a fictional company. Do not reuse these passwords anywhere.
 ### Kamal Wholesale Ltd — South Africa
 
 > A professional portfolio project demonstrating how **Information & Knowledge Management (IKM)**, **Business Intelligence (BI)**, relational database design, data analytics and decision-support systems work together to improve organisational performance.
