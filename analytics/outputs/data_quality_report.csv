@@ -1,0 +1,11 @@
+dimension,check,passed,total,pass_rate_pct
+Completeness,Sales rows with a customer,11159,11159,100.0
+Completeness,Customers with an email address,48,48,100.0
+Completeness,Suppliers with an email address,15,15,100.0
+Completeness,Products with a cost price,82,82,100.0
+Validity,Sales with a valid status,11159,11159,100.0
+Validity,Sales with subtotal = sum of lines,11159,11159,100.0
+Validity,Financial amounts are positive,10880,10880,100.0
+Consistency,Product cost price below selling price,82,82,100.0
+Uniqueness,Unique SKUs,82,82,100.0
+Uniqueness,Unique customer e-mails,48,48,100.0

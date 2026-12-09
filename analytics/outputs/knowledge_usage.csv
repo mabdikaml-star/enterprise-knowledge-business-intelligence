@@ -1,0 +1,14 @@
+category_name,access_level,documents,total_accesses,avg_accesses
+Policies,Public,6,88,14.7
+Reports,Department,7,78,11.1
+Procedures,Department,6,78,13.0
+Meeting Minutes,Department,4,53,13.2
+Templates,Department,4,53,13.2
+Contracts,Restricted,3,38,12.7
+Policies,Department,3,33,11.0
+Training,Department,3,29,9.7
+Reports,Restricted,2,24,12.0
+Reports,Public,1,16,16.0
+Templates,Public,1,13,13.0
+Policies,Restricted,1,12,12.0
+Training,Public,1,5,5.0

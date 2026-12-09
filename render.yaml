@@ -1,0 +1,24 @@
+# Render Blueprint — deploy from a GitHub repository in one step.
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Free-tier note: the free web service has an ephemeral filesystem. The sample
+# database is rebuilt during the build step, so the demo always works; documents
+# uploaded through the portal are lost on the next deploy. For a persistent
+# deployment, add a paid disk (see documentation/13_Deployment_Guide.md §5c)
+# or switch DATABASE_URL to a managed PostgreSQL instance.
+services:
+  - type: web
+    name: ekbi
+    runtime: python
+    plan: free
+    region: frankfurt            # closest free region to South Africa
+    buildCommand: pip install -r requirements.txt && python database/seed/seed_all.py
+    startCommand: gunicorn -w 2 -b 0.0.0.0:$PORT "backend.app:create_app('production')"
+    healthCheckPath: /api/health
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: SECRET_KEY
+        generateValue: true

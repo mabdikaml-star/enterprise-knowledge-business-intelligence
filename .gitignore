@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Environment & secrets — NEVER commit
+.env
+.env.local
+*.pem
+*.key
+
+# Databases (local dev data — seed scripts recreate these)
+*.db
+*.sqlite3
+ekbi.db
+
+# Uploaded documents (demo uploads stay local)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Analytics outputs (regenerable) — keep the charts so the README renders on GitHub
+analytics/outputs/*
+!analytics/outputs/.gitkeep
+!analytics/outputs/charts/
+!analytics/outputs/charts/*.png
+
+# Power BI binary files (large; keep CSVs + docs in Git)
+*.pbix
+*.pbit
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Test / cache
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Node (not used — vanilla JS — but safe to ignore)
+node_modules/
+
+# Logs
+*.log
+logs/

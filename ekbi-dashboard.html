@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamal Wholesale Ltd — Executive Dashboard (snapshot)</title>
+<style>
+  :root {
+    --navy:#0f172a; --blue:#2563eb; --blue-dark:#1d4ed8; --bg:#f1f5f9;
+    --card:#ffffff; --border:#e2e8f0; --text:#0f172a; --soft:#475569;
+    --muted:#94a3b8; --green:#16a34a; --amber:#f59e0b; --red:#dc2626;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px; line-height: 1.45;
+  }
+  .topbar {
+    background: linear-gradient(120deg, #0f172a 0%, #16233f 60%, #1e3a8a 100%);
+    color: #fff; padding: 26px 32px;
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;
+  }
+  .topbar h1 { margin: 0; font-size: 22px; letter-spacing: -0.2px; }
+  .topbar p { margin: 6px 0 0; color: #cbd5e1; font-size: 13px; }
+  .topbar .stamp { text-align: right; font-size: 12px; color: #cbd5e1; }
+  .topbar .stamp strong { display: block; color: #fff; font-size: 14px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 24px 60px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .kpi .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+  .kpi .value { font-size: 23px; font-weight: 700; margin-top: 6px; letter-spacing: -0.4px; }
+  .kpi .foot { font-size: 11.5px; color: var(--soft); margin-top: 3px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
+  .card h2 { margin: 0 0 4px; font-size: 15px; }
+  .card .hint { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
+  .grid-2 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; }
+  @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+        color: var(--muted); padding: 8px 8px; border-bottom: 1px solid var(--border); }
+  td { padding: 8px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .muted { color: var(--soft); }
+  .mono { font-family: Consolas, Menlo, monospace; font-size: 12px; }
+  .sub { display: block; color: var(--muted); font-size: 11px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .badge-red { background: #fee2e2; color: #b91c1c; }
+  .badge-amber { background: #fef3c7; color: #92400e; }
+  .badge-green { background: #dcfce7; color: #166534; }
+  .chart { width: 100%; height: auto; display: block; }
+  .axis { font-size: 10px; fill: var(--muted); }
+  .row-label { font-size: 11.5px; fill: var(--text); }
+  .row-value { font-size: 11.5px; fill: var(--soft); font-variant-numeric: tabular-nums; }
+  .donut { max-width: 190px; margin: 0 auto; }
+  .donut-value { font-size: 22px; font-weight: 700; fill: var(--text); }
+  .donut-label { font-size: 10px; fill: var(--muted); }
+  .legend { display: flex; gap: 14px; justify-content: center; margin-top: 8px; font-size: 12px; color: var(--soft); }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .legend-item i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .meter { width: 92px; height: 7px; background: #eef2f7; border-radius: 999px; overflow: hidden; display: inline-block; }
+  .meter span { display: block; height: 100%; }
+  .footer { color: var(--muted); font-size: 11.5px; margin-top: 24px; border-top: 1px solid var(--border); padding-top: 14px; }
+  .card-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .hidden { display: none; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .seg-btn {
+    border: 0; background: #fff; padding: 6px 11px; font-size: 12px; font-weight: 600;
+    color: var(--soft); cursor: pointer; font-family: inherit;
+  }
+  .seg-btn + .seg-btn { border-left: 1px solid var(--border); }
+  .seg-btn.active { background: var(--blue); color: #fff; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .chip {
+    border: 1px solid var(--border); background: #fff; color: var(--soft);
+    border-radius: 999px; padding: 4px 11px; font-size: 11.5px; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+  }
+  .chip:hover { border-color: #bfdbfe; color: var(--blue-dark); }
+  .chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  th.sortable { cursor: pointer; user-select: none; }
+  th.sortable:hover { color: var(--blue-dark); }
+  th.sortable::after { content: " ↕"; opacity: .45; font-size: 10px; }
+  th.sortable.asc::after { content: " ↑"; opacity: 1; }
+  th.sortable.desc::after { content: " ↓"; opacity: 1; }
+  @media print {
+    body { background: #fff; }
+    .card, .kpi { break-inside: avoid; box-shadow: none; }
+    .seg, .chips { display: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Kamal Wholesale Ltd — Executive Dashboard</h1>
+      <p>Enterprise Knowledge &amp; Business Intelligence System · Snapshot of November 2026</p>
+    </div>
+    <div class="stamp">
+      <strong>Static snapshot</strong>
+      Generated 09/12/2026 12:13<br>All values in ZAR, VAT excluded
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="kpis">
+      <div class="kpi"><div class="label">Revenue (ex-VAT)</div><div class="value">R 41 570 029</div><div class="foot">10 256 completed orders</div></div>
+      <div class="kpi"><div class="label">Gross profit</div><div class="value">R 11 948 219</div><div class="foot">28,7% gross margin</div></div>
+      <div class="kpi"><div class="label">Net profit</div><div class="value">R 2 837 857</div><div class="foot">6,8% net margin</div></div>
+      <div class="kpi"><div class="label">Units sold</div><div class="value">745 711</div><div class="foot">Across all categories</div></div>
+      <div class="kpi"><div class="label">Inventory value</div><div class="value">R 2 025 017</div><div class="foot">187 stock lines at cost</div></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>Monthly revenue and profit</h2>
+          <p class="hint">Bars: revenue excluding VAT · Line: net profit for the same month</p>
+        </div>
+        <div class="seg" role="group" aria-label="Chart range">
+          <button type="button" class="seg-btn active" data-range="all">All months</button>
+          <button type="button" class="seg-btn" data-range="12">Last 12</button>
+          <button type="button" class="seg-btn" data-range="6">Last 6</button>
+        </div>
+      </div>
+      <div id="range-all"><svg id="chart-all" viewBox="0 0 980 300" role="img" aria-label="Bar chart" class="chart"><line x1="64" y1="207.4" x2="964" y2="207.4" stroke="#eef2f7"/><text x="56" y="210.4" text-anchor="end" class="axis">0,5m</text><line x1="64" y1="148.7" x2="964" y2="148.7" stroke="#eef2f7"/><text x="56" y="151.7" text-anchor="end" class="axis">1,0m</text><line x1="64" y1="90.1" x2="964" y2="90.1" stroke="#eef2f7"/><text x="56" y="93.1" text-anchor="end" class="axis">1,5m</text><line x1="64" y1="31.4" x2="964" y2="31.4" stroke="#eef2f7"/><text x="56" y="34.4" text-anchor="end" class="axis">2,0m</text><text x="83.6" y="288" text-anchor="middle" class="axis">Jan 25</text><text x="122.7" y="288" text-anchor="middle" class="axis">Feb 25</text><text x="161.8" y="288" text-anchor="middle" class="axis">Mar 25</text><text x="201.0" y="288" text-anchor="middle" class="axis">Apr 25</text><text x="240.1" y="288" text-anchor="middle" class="axis">May 25</text><text x="279.2" y="288" text-anchor="middle" class="axis">Jun 25</text><text x="318.3" y="288" text-anchor="middle" class="axis">Jul 25</text><text x="357.5" y="288" text-anchor="middle" class="axis">Aug 25</text><text x="396.6" y="288" text-anchor="middle" class="axis">Sep 25</text><text x="435.7" y="288" text-anchor="middle" class="axis">Oct 25</text><text x="474.9" y="288" text-anchor="middle" class="axis">Nov 25</text><text x="514.0" y="288" text-anchor="middle" class="axis">Dec 25</text><text x="553.1" y="288" text-anchor="middle" class="axis">Jan 26</text><text x="592.3" y="288" text-anchor="middle" class="axis">Feb 26</text><text x="631.4" y="288" text-anchor="middle" class="axis">Mar 26</text><text x="670.5" y="288" text-anchor="middle" class="axis">Apr 26</text><text x="709.7" y="288" text-anchor="middle" class="axis">May 26</text><text x="748.8" y="288" text-anchor="middle" class="axis">Jun 26</text><text x="787.9" y="288" text-anchor="middle" class="axis">Jul 26</text><text x="827.0" y="288" text-anchor="middle" class="axis">Aug 26</text><text x="866.2" y="288" text-anchor="middle" class="axis">Sep 26</text><text x="905.3" y="288" text-anchor="middle" class="axis">Oct 26</text><text x="944.4" y="288" text-anchor="middle" class="axis">Nov 26</text><line x1="64" y1="266" x2="964" y2="266" stroke="#cbd5e1"/><rect x="71.4" y="71.4" width="24.3" height="194.6" rx="2" fill="#2563eb"><title>Jan 25: R 1 658 846,24</title></rect><rect x="110.6" y="84.8" width="24.3" height="181.2" rx="2" fill="#2563eb"><title>Feb 25: R 1 545 167,70</title></rect><rect x="149.7" y="66.1" width="24.3" height="199.9" rx="2" fill="#2563eb"><title>Mar 25: R 1 704 445,68</title></rect><rect x="188.8" y="43.7" width="24.3" height="222.3" rx="2" fill="#2563eb"><title>Apr 25: R 1 895 652,34</title></rect><rect x="228.0" y="59.8" width="24.3" height="206.2" rx="2" fill="#2563eb"><title>May 25: R 1 758 039,97</title></rect><rect x="267.1" y="56.2" width="24.3" height="209.8" rx="2" fill="#2563eb"><title>Jun 25: R 1 788 501,15</title></rect><rect x="306.2" y="71.1" width="24.3" height="194.9" rx="2" fill="#2563eb"><title>Jul 25: R 1 661 569,93</title></rect><rect x="345.3" y="64.0" width="24.3" height="202.0" rx="2" fill="#2563eb"><title>Aug 25: R 1 722 023,57</title></rect><rect x="384.5" y="50.1" width="24.3" height="215.9" rx="2" fill="#2563eb"><title>Sep 25: R 1 840 785,73</title></rect><rect x="423.6" y="62.1" width="24.3" height="203.9" rx="2" fill="#2563eb"><title>Oct 25: R 1 738 058,37</title></rect><rect x="462.7" y="53.0" width="24.3" height="213.0" rx="2" fill="#2563eb"><title>Nov 25: R 1 816 378,53</title></rect><rect x="501.9" y="18.0" width="24.3" height="248.0" rx="2" fill="#2563eb"><title>Dec 25: R 2 114 480,73</title></rect><rect x="541.0" y="73.0" width="24.3" height="193.0" rx="2" fill="#2563eb"><title>Jan 26: R 1 645 368,93</title></rect><rect x="580.1" y="45.6" width="24.3" height="220.4" rx="2" fill="#2563eb"><title>Feb 26: R 1 879 001,88</title></rect><rect x="619.3" y="52.2" width="24.3" height="213.8" rx="2" fill="#2563eb"><title>Mar 26: R 1 823 197,68</title></rect><rect x="658.4" y="37.0" width="24.3" height="229.0" rx="2" fill="#2563eb"><title>Apr 26: R 1 952 810,08</title></rect><rect x="697.5" y="67.3" width="24.3" height="198.7" rx="2" fill="#2563eb"><title>May 26: R 1 694 470,40</title></rect><rect x="736.7" y="68.1" width="24.3" height="197.9" rx="2" fill="#2563eb"><title>Jun 26: R 1 687 214,25</title></rect><rect x="775.8" y="73.1" width="24.3" height="192.9" rx="2" fill="#2563eb"><title>Jul 26: R 1 644 979,60</title></rect><rect x="814.9" y="43.1" width="24.3" height="222.9" rx="2" fill="#2563eb"><title>Aug 26: R 1 900 263,45</title></rect><rect x="854.0" y="28.2" width="24.3" height="237.8" rx="2" fill="#2563eb"><title>Sep 26: R 2 027 865,99</title></rect><rect x="893.2" y="34.7" width="24.3" height="231.3" rx="2" fill="#2563eb"><title>Oct 26: R 1 971 975,29</title></rect><rect x="932.3" y="19.8" width="24.3" height="246.2" rx="2" fill="#2563eb"><title>Nov 26: R 2 098 931,85</title></rect><polyline fill="none" stroke="#f59e0b" stroke-width="2.2" points="83.6,192.2 122.7,297.5 161.8,328.7 201.0,224.0 240.1,232.3 279.2,281.2 318.3,248.7 357.5,240.2 396.6,303.3 435.7,245.9 474.9,256.5 514.0,220.4 553.1,317.6 592.3,232.9 631.4,225.1 670.5,198.3 709.7,298.2 748.8,274.4 787.9,260.8 827.0,195.4 866.2,242.2 905.3,258.8 944.4,191.7"/><circle cx="83.6" cy="192.2" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Jan 25: R 629 007,99</title></circle><circle cx="122.7" cy="297.5" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Feb 25: R -268 643,00</title></circle><circle cx="161.8" cy="328.7" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Mar 25: R -534 287,40</title></circle><circle cx="201.0" cy="224.0" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Apr 25: R 358 349,68</title></circle><circle cx="240.1" cy="232.3" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>May 25: R 286 910,04</title></circle><circle cx="279.2" cy="281.2" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Jun 25: R -129 746,23</title></circle><circle cx="318.3" cy="248.7" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Jul 25: R 147 878,46</title></circle><circle cx="357.5" cy="240.2" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Aug 25: R 220 035,65</title></circle><circle cx="396.6" cy="303.3" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Sep 25: R -317 917,66</title></circle><circle cx="435.7" cy="245.9" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Oct 25: R 171 733,01</title></circle><circle cx="474.9" cy="256.5" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Nov 25: R 80 738,85</title></circle><circle cx="514.0" cy="220.4" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Dec 25: R 388 632,72</title></circle><circle cx="553.1" cy="317.6" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Jan 26: R -439 871,51</title></circle><circle cx="592.3" cy="232.9" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Feb 26: R 282 571,33</title></circle><circle cx="631.4" cy="225.1" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Mar 26: R 348 423,09</title></circle><circle cx="670.5" cy="198.3" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Apr 26: R 577 058,65</title></circle><circle cx="709.7" cy="298.2" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>May 26: R -274 793,52</title></circle><circle cx="748.8" cy="274.4" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Jun 26: R -71 232,96</title></circle><circle cx="787.9" cy="260.8" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Jul 26: R 44 315,34</title></circle><circle cx="827.0" cy="195.4" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Aug 26: R 601 797,97</title></circle><circle cx="866.2" cy="242.2" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Sep 26: R 202 656,69</title></circle><circle cx="905.3" cy="258.8" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Oct 26: R 61 099,93</title></circle><circle cx="944.4" cy="191.7" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Nov 26: R 633 791,91</title></circle></svg></div>
+      <div id="range-12" class="hidden"><svg id="chart-12" viewBox="0 0 980 300" role="img" aria-label="Bar chart" class="chart"><line x1="64" y1="207.4" x2="964" y2="207.4" stroke="#eef2f7"/><text x="56" y="210.4" text-anchor="end" class="axis">0,5m</text><line x1="64" y1="148.7" x2="964" y2="148.7" stroke="#eef2f7"/><text x="56" y="151.7" text-anchor="end" class="axis">1,0m</text><line x1="64" y1="90.1" x2="964" y2="90.1" stroke="#eef2f7"/><text x="56" y="93.1" text-anchor="end" class="axis">1,5m</text><line x1="64" y1="31.4" x2="964" y2="31.4" stroke="#eef2f7"/><text x="56" y="34.4" text-anchor="end" class="axis">2,0m</text><text x="101.5" y="288" text-anchor="middle" class="axis">Dec 25</text><text x="176.5" y="288" text-anchor="middle" class="axis">Jan 26</text><text x="251.5" y="288" text-anchor="middle" class="axis">Feb 26</text><text x="326.5" y="288" text-anchor="middle" class="axis">Mar 26</text><text x="401.5" y="288" text-anchor="middle" class="axis">Apr 26</text><text x="476.5" y="288" text-anchor="middle" class="axis">May 26</text><text x="551.5" y="288" text-anchor="middle" class="axis">Jun 26</text><text x="626.5" y="288" text-anchor="middle" class="axis">Jul 26</text><text x="701.5" y="288" text-anchor="middle" class="axis">Aug 26</text><text x="776.5" y="288" text-anchor="middle" class="axis">Sep 26</text><text x="851.5" y="288" text-anchor="middle" class="axis">Oct 26</text><text x="926.5" y="288" text-anchor="middle" class="axis">Nov 26</text><line x1="64" y1="266" x2="964" y2="266" stroke="#cbd5e1"/><rect x="88.5" y="18.0" width="26.0" height="248.0" rx="2" fill="#2563eb"><title>Dec 25: R 2 114 480,73</title></rect><rect x="163.5" y="73.0" width="26.0" height="193.0" rx="2" fill="#2563eb"><title>Jan 26: R 1 645 368,93</title></rect><rect x="238.5" y="45.6" width="26.0" height="220.4" rx="2" fill="#2563eb"><title>Feb 26: R 1 879 001,88</title></rect><rect x="313.5" y="52.2" width="26.0" height="213.8" rx="2" fill="#2563eb"><title>Mar 26: R 1 823 197,68</title></rect><rect x="388.5" y="37.0" width="26.0" height="229.0" rx="2" fill="#2563eb"><title>Apr 26: R 1 952 810,08</title></rect><rect x="463.5" y="67.3" width="26.0" height="198.7" rx="2" fill="#2563eb"><title>May 26: R 1 694 470,40</title></rect><rect x="538.5" y="68.1" width="26.0" height="197.9" rx="2" fill="#2563eb"><title>Jun 26: R 1 687 214,25</title></rect><rect x="613.5" y="73.1" width="26.0" height="192.9" rx="2" fill="#2563eb"><title>Jul 26: R 1 644 979,60</title></rect><rect x="688.5" y="43.1" width="26.0" height="222.9" rx="2" fill="#2563eb"><title>Aug 26: R 1 900 263,45</title></rect><rect x="763.5" y="28.2" width="26.0" height="237.8" rx="2" fill="#2563eb"><title>Sep 26: R 2 027 865,99</title></rect><rect x="838.5" y="34.7" width="26.0" height="231.3" rx="2" fill="#2563eb"><title>Oct 26: R 1 971 975,29</title></rect><rect x="913.5" y="19.8" width="26.0" height="246.2" rx="2" fill="#2563eb"><title>Nov 26: R 2 098 931,85</title></rect><polyline fill="none" stroke="#f59e0b" stroke-width="2.2" points="101.5,220.4 176.5,317.6 251.5,232.9 326.5,225.1 401.5,198.3 476.5,298.2 551.5,274.4 626.5,260.8 701.5,195.4 776.5,242.2 851.5,258.8 926.5,191.7"/><circle cx="101.5" cy="220.4" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Dec 25: R 388 632,72</title></circle><circle cx="176.5" cy="317.6" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Jan 26: R -439 871,51</title></circle><circle cx="251.5" cy="232.9" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Feb 26: R 282 571,33</title></circle><circle cx="326.5" cy="225.1" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Mar 26: R 348 423,09</title></circle><circle cx="401.5" cy="198.3" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Apr 26: R 577 058,65</title></circle><circle cx="476.5" cy="298.2" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>May 26: R -274 793,52</title></circle><circle cx="551.5" cy="274.4" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Jun 26: R -71 232,96</title></circle><circle cx="626.5" cy="260.8" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Jul 26: R 44 315,34</title></circle><circle cx="701.5" cy="195.4" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Aug 26: R 601 797,97</title></circle><circle cx="776.5" cy="242.2" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Sep 26: R 202 656,69</title></circle><circle cx="851.5" cy="258.8" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Oct 26: R 61 099,93</title></circle><circle cx="926.5" cy="191.7" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Nov 26: R 633 791,91</title></circle></svg></div>
+      <div id="range-6" class="hidden"><svg id="chart-6" viewBox="0 0 980 300" role="img" aria-label="Bar chart" class="chart"><line x1="64" y1="206.9" x2="964" y2="206.9" stroke="#eef2f7"/><text x="56" y="209.9" text-anchor="end" class="axis">0,5m</text><line x1="64" y1="147.8" x2="964" y2="147.8" stroke="#eef2f7"/><text x="56" y="150.8" text-anchor="end" class="axis">1,0m</text><line x1="64" y1="88.8" x2="964" y2="88.8" stroke="#eef2f7"/><text x="56" y="91.8" text-anchor="end" class="axis">1,5m</text><line x1="64" y1="29.7" x2="964" y2="29.7" stroke="#eef2f7"/><text x="56" y="32.7" text-anchor="end" class="axis">2,0m</text><text x="139.0" y="288" text-anchor="middle" class="axis">Jun 26</text><text x="289.0" y="288" text-anchor="middle" class="axis">Jul 26</text><text x="439.0" y="288" text-anchor="middle" class="axis">Aug 26</text><text x="589.0" y="288" text-anchor="middle" class="axis">Sep 26</text><text x="739.0" y="288" text-anchor="middle" class="axis">Oct 26</text><text x="889.0" y="288" text-anchor="middle" class="axis">Nov 26</text><line x1="64" y1="266" x2="964" y2="266" stroke="#cbd5e1"/><rect x="126.0" y="66.6" width="26.0" height="199.4" rx="2" fill="#2563eb"><title>Jun 26: R 1 687 214,25</title></rect><rect x="276.0" y="71.6" width="26.0" height="194.4" rx="2" fill="#2563eb"><title>Jul 26: R 1 644 979,60</title></rect><rect x="426.0" y="41.5" width="26.0" height="224.5" rx="2" fill="#2563eb"><title>Aug 26: R 1 900 263,45</title></rect><rect x="576.0" y="26.4" width="26.0" height="239.6" rx="2" fill="#2563eb"><title>Sep 26: R 2 027 865,99</title></rect><rect x="726.0" y="33.0" width="26.0" height="233.0" rx="2" fill="#2563eb"><title>Oct 26: R 1 971 975,29</title></rect><rect x="876.0" y="18.0" width="26.0" height="248.0" rx="2" fill="#2563eb"><title>Nov 26: R 2 098 931,85</title></rect><polyline fill="none" stroke="#f59e0b" stroke-width="2.2" points="139.0,274.4 289.0,260.8 439.0,194.9 589.0,242.1 739.0,258.8 889.0,191.1"/><circle cx="139.0" cy="274.4" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Jun 26: R -71 232,96</title></circle><circle cx="289.0" cy="260.8" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Jul 26: R 44 315,34</title></circle><circle cx="439.0" cy="194.9" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Aug 26: R 601 797,97</title></circle><circle cx="589.0" cy="242.1" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Sep 26: R 202 656,69</title></circle><circle cx="739.0" cy="258.8" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Oct 26: R 61 099,93</title></circle><circle cx="889.0" cy="191.1" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"><title>Nov 26: R 633 791,91</title></circle></svg></div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Revenue by category</h2>
+            <p class="hint">Completed sales only · click a category to isolate it</p>
+          </div>
+        </div>
+        <div class="chips" id="cat-chips"><button type="button" class="chip active" data-cat="Grocery &amp; Foods">Grocery &amp; Foods</button><button type="button" class="chip active" data-cat="Baby &amp; Child">Baby &amp; Child</button><button type="button" class="chip active" data-cat="Cleaning">Cleaning</button><button type="button" class="chip active" data-cat="Pet Care">Pet Care</button><button type="button" class="chip active" data-cat="Beverages">Beverages</button><button type="button" class="chip active" data-cat="Personal Care">Personal Care</button><button type="button" class="chip active" data-cat="Household">Household</button><button type="button" class="chip active" data-cat="Stationery">Stationery</button><button type="button" class="chip active" data-cat="Snacks &amp; Confectionery">Snacks &amp; Confectionery</button><button type="button" class="chip active" data-cat="Health &amp; Wellness">Health &amp; Wellness</button></div>
+        <svg viewBox="0 0 520 348" role="img" class="chart"><g data-cat="Grocery &amp; Foods"><text x="0" y="20" class="row-label">Grocery &amp; Foods</text><rect x="150" y="10" width="278.0" height="14" rx="3" fill="#2563eb"><title>Grocery &amp; Foods: R 6 771 961,24</title></rect><text x="520" y="21" text-anchor="end" class="row-value">R 6 771 961</text></g><g data-cat="Baby &amp; Child"><text x="0" y="54" class="row-label">Baby &amp; Child</text><rect x="150" y="44" width="254.4" height="14" rx="3" fill="#2563eb"><title>Baby &amp; Child: R 6 196 318,72</title></rect><text x="520" y="55" text-anchor="end" class="row-value">R 6 196 319</text></g><g data-cat="Cleaning"><text x="0" y="88" class="row-label">Cleaning</text><rect x="150" y="78" width="226.7" height="14" rx="3" fill="#2563eb"><title>Cleaning: R 5 521 645,04</title></rect><text x="520" y="89" text-anchor="end" class="row-value">R 5 521 645</text></g><g data-cat="Pet Care"><text x="0" y="122" class="row-label">Pet Care</text><rect x="150" y="112" width="221.9" height="14" rx="3" fill="#2563eb"><title>Pet Care: R 5 404 816,04</title></rect><text x="520" y="123" text-anchor="end" class="row-value">R 5 404 816</text></g><g data-cat="Beverages"><text x="0" y="156" class="row-label">Beverages</text><rect x="150" y="146" width="203.3" height="14" rx="3" fill="#2563eb"><title>Beverages: R 4 952 386,45</title></rect><text x="520" y="157" text-anchor="end" class="row-value">R 4 952 386</text></g><g data-cat="Personal Care"><text x="0" y="190" class="row-label">Personal Care</text><rect x="150" y="180" width="162.4" height="14" rx="3" fill="#2563eb"><title>Personal Care: R 3 956 680,83</title></rect><text x="520" y="191" text-anchor="end" class="row-value">R 3 956 681</text></g><g data-cat="Household"><text x="0" y="224" class="row-label">Household</text><rect x="150" y="214" width="135.1" height="14" rx="3" fill="#2563eb"><title>Household: R 3 289 942,50</title></rect><text x="520" y="225" text-anchor="end" class="row-value">R 3 289 942</text></g><g data-cat="Stationery"><text x="0" y="258" class="row-label">Stationery</text><rect x="150" y="248" width="87.8" height="14" rx="3" fill="#2563eb"><title>Stationery: R 2 138 885,09</title></rect><text x="520" y="259" text-anchor="end" class="row-value">R 2 138 885</text></g><g data-cat="Snacks &amp; Confectionery"><text x="0" y="292" class="row-label">Snacks &amp; Confectionery</text><rect x="150" y="282" width="73.4" height="14" rx="3" fill="#2563eb"><title>Snacks &amp; Confectionery: R 1 787 210,07</title></rect><text x="520" y="293" text-anchor="end" class="row-value">R 1 787 210</text></g><g data-cat="Health &amp; Wellness"><text x="0" y="326" class="row-label">Health &amp; Wellness</text><rect x="150" y="316" width="63.6" height="14" rx="3" fill="#2563eb"><title>Health &amp; Wellness: R 1 550 183,36</title></rect><text x="520" y="327" text-anchor="end" class="row-value">R 1 550 183</text></g></svg>
+      </div>
+      <div class="card">
+        <h2>Inventory status</h2>
+        <p class="hint">Stock lines by availability</p>
+        <svg viewBox="0 0 190 190" role="img" class="chart donut"><path d="M95.0,12.0 A83.0,83.0 0 1 1 52.5,23.7 L70.3,53.7 A48.1,48.1 0 1 0 95.0,46.9 Z" fill="#16a34a"><title>In stock: 171</title></path><path d="M52.5,23.7 A83.0,83.0 0 0 1 78.4,13.7 L85.4,47.8 A48.1,48.1 0 0 0 70.3,53.7 Z" fill="#f59e0b"><title>Low stock: 10</title></path><path d="M78.4,13.7 A83.0,83.0 0 0 1 95.0,12.0 L95.0,46.9 A48.1,48.1 0 0 0 85.4,47.8 Z" fill="#dc2626"><title>Out of stock: 6</title></path><text x="95.0" y="93.0" text-anchor="middle" class="donut-value">187</text><text x="95.0" y="111.0" text-anchor="middle" class="donut-label">stock lines</text></svg>
+        <div class="legend"><span class='legend-item'><i style='background:#16a34a'></i>In stock</span><span class='legend-item'><i style='background:#f59e0b'></i>Low stock</span><span class='legend-item'><i style='background:#dc2626'></i>Out of stock</span></div>
+        <table style="margin-top:14px">
+          <tr><td>In stock</td><td class="num">171</td></tr>
+          <tr><td>Low stock</td><td class="num">10</td></tr>
+          <tr><td>Out of stock</td><td class="num">6</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Top 10 products</h2>
+        <p class="hint">Ranked by revenue</p>
+        <table>
+          <thead><tr><th class="sortable">Product</th><th>Category</th><th class="num sortable">Units</th><th class="num sortable">Revenue</th></tr></thead>
+          <tbody><tr><td data-v='Pampers Nappies Size 4 40s'>Pampers Nappies Size 4 40s</td><td class='muted'>Baby &amp; Child</td><td class='num' data-v='10218'>10 218</td><td class='num' data-v='2224164.90'>R 2 224 165</td></tr><tr><td data-v='Pampers Nappies Newborn 36s'>Pampers Nappies Newborn 36s</td><td class='muted'>Baby &amp; Child</td><td class='num' data-v='9320'>9 320</td><td class='num' data-v='1839608.02'>R 1 839 608</td></tr><tr><td data-v='Cat Food 7kg'>Cat Food 7kg</td><td class='muted'>Pet Care</td><td class='num' data-v='7637'>7 637</td><td class='num' data-v='1510524.48'>R 1 510 524</td></tr><tr><td data-v='Dog Food 10kg'>Dog Food 10kg</td><td class='muted'>Pet Care</td><td class='num' data-v='9036'>9 036</td><td class='num' data-v='1427910.79'>R 1 427 911</td></tr><tr><td data-v='Premium Dog Food 7.5kg'>Premium Dog Food 7.5kg</td><td class='muted'>Pet Care</td><td class='num' data-v='6697'>6 697</td><td class='num' data-v='1258911.76'>R 1 258 912</td></tr><tr><td data-v='Infant Formula Stage 1 400g'>Infant Formula Stage 1 400g</td><td class='muted'>Baby &amp; Child</td><td class='num' data-v='7044'>7 044</td><td class='num' data-v='1254620.32'>R 1 254 620</td></tr><tr><td data-v='Bonaqua 500ml (24-pack)'>Bonaqua 500ml (24-pack)</td><td class='muted'>Beverages</td><td class='num' data-v='10496'>10 496</td><td class='num' data-v='1248975.93'>R 1 248 976</td></tr><tr><td data-v='Iwisa Maize Meal 5kg'>Iwisa Maize Meal 5kg</td><td class='muted'>Grocery &amp; Foods</td><td class='num' data-v='14271'>14 271</td><td class='num' data-v='987278.95'>R 987 279</td></tr><tr><td data-v='Mop &amp; Bucket Set'>Mop &amp; Bucket Set</td><td class='muted'>Cleaning</td><td class='num' data-v='6384'>6 384</td><td class='num' data-v='942462.18'>R 942 462</td></tr><tr><td data-v='Ace Maize Meal 5kg'>Ace Maize Meal 5kg</td><td class='muted'>Grocery &amp; Foods</td><td class='num' data-v='14398'>14 398</td><td class='num' data-v='925256.17'>R 925 256</td></tr></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Stock alerts</h2>
+        <p class="hint">Lines at or below their reorder level</p>
+        <table>
+          <thead><tr><th class="sortable">Product</th><th class="num sortable">On hand</th><th class="num sortable">Reorder</th><th>Status</th></tr></thead>
+          <tbody><tr><td data-v='Ace Maize Meal 5kg'>Ace Maize Meal 5kg</td><td class='muted mono'>KW-FDS-001</td><td class='num' data-v='0'>0</td><td class='num' data-v='159'>159</td><td><span class='badge badge-red'>Out of stock</span></td></tr><tr><td data-v='White Star Maize Meal 2.5kg'>White Star Maize Meal 2.5kg</td><td class='muted mono'>KW-FDS-003</td><td class='num' data-v='0'>0</td><td class='num' data-v='149'>149</td><td><span class='badge badge-red'>Out of stock</span></td></tr><tr><td data-v='NikNaks 135g'>NikNaks 135g</td><td class='muted mono'>KW-SNK-003</td><td class='num' data-v='0'>0</td><td class='num' data-v='146'>146</td><td><span class='badge badge-red'>Out of stock</span></td></tr><tr><td data-v='Coca-Cola 340ml Can'>Coca-Cola 340ml Can</td><td class='muted mono'>KW-BEV-001</td><td class='num' data-v='0'>0</td><td class='num' data-v='141'>141</td><td><span class='badge badge-red'>Out of stock</span></td></tr><tr><td data-v='All Gold Tomato Sauce 700g'>All Gold Tomato Sauce 700g</td><td class='muted mono'>KW-FDS-006</td><td class='num' data-v='0'>0</td><td class='num' data-v='115'>115</td><td><span class='badge badge-red'>Out of stock</span></td></tr><tr><td data-v='Black Refuse Bags 50-pack'>Black Refuse Bags 50-pack</td><td class='muted mono'>KW-CLN-008</td><td class='num' data-v='0'>0</td><td class='num' data-v='113'>113</td><td><span class='badge badge-red'>Out of stock</span></td></tr><tr><td data-v='Fabric Softener 2 Litre'>Fabric Softener 2 Litre</td><td class='muted mono'>KW-HHD-010</td><td class='num' data-v='81'>81</td><td class='num' data-v='82'>82</td><td><span class='badge badge-amber'>Low stock</span></td></tr><tr><td data-v='Toothbrush 2-pack'>Toothbrush 2-pack</td><td class='muted mono'>KW-PC-005</td><td class='num' data-v='90'>90</td><td class='num' data-v='91'>91</td><td><span class='badge badge-amber'>Low stock</span></td></tr><tr><td data-v='Fanta Orange 2 Litre'>Fanta Orange 2 Litre</td><td class='muted mono'>KW-BEV-003</td><td class='num' data-v='90'>90</td><td class='num' data-v='91'>91</td><td><span class='badge badge-amber'>Low stock</span></td></tr><tr><td data-v='Bakers Tennis Biscuits 200g'>Bakers Tennis Biscuits 200g</td><td class='muted mono'>KW-SNK-007</td><td class='num' data-v='105'>105</td><td class='num' data-v='106'>106</td><td><span class='badge badge-amber'>Low stock</span></td></tr><tr><td data-v='Spekko Rice 5kg'>Spekko Rice 5kg</td><td class='muted mono'>KW-FDS-009</td><td class='num' data-v='107'>107</td><td class='num' data-v='108'>108</td><td><span class='badge badge-amber'>Low stock</span></td></tr><tr><td data-v='Roll-On Deodorant 50ml'>Roll-On Deodorant 50ml</td><td class='muted mono'>KW-PC-008</td><td class='num' data-v='109'>109</td><td class='num' data-v='110'>110</td><td><span class='badge badge-amber'>Low stock</span></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Supplier delivery performance</h2>
+      <p class="hint">On-time percentage of received purchase orders</p>
+      <table>
+        <thead><tr><th class="sortable">Supplier</th><th class="num sortable">Orders</th><th class="num sortable">Spend</th><th class="num sortable">On-time</th><th style="width:110px"></th></tr></thead>
+        <tbody><tr><td data-v='Baby &amp; Child Distributors'><strong>Baby &amp; Child Distributors</strong><span class='sub'>Baby &amp; Child</span></td><td class='num' data-v='33'>33</td><td class='num' data-v='6339554.61'>R 6 339 555</td><td class='num' data-v='92.86'>92,9%</td><td><div class='meter'><span style='width:92.9%;background:#16a34a;'></span></div></td></tr><tr><td data-v='National Cleaning Supplies'><strong>National Cleaning Supplies</strong><span class='sub'>Cleaning</span></td><td class='num' data-v='33'>33</td><td class='num' data-v='5741501.52'>R 5 741 502</td><td class='num' data-v='92.31'>92,3%</td><td><div class='meter'><span style='width:92.3%;background:#16a34a;'></span></div></td></tr><tr><td data-v='Pet Food Wholesalers SA'><strong>Pet Food Wholesalers SA</strong><span class='sub'>Pet Care</span></td><td class='num' data-v='30'>30</td><td class='num' data-v='5575539.94'>R 5 575 540</td><td class='num' data-v='73.08'>73,1%</td><td><div class='meter'><span style='width:73.1%;background:#dc2626;'></span></div></td></tr><tr><td data-v='North West Agri Supply'><strong>North West Agri Supply</strong><span class='sub'>Grocery &amp; Foods</span></td><td class='num' data-v='33'>33</td><td class='num' data-v='3476211.19'>R 3 476 211</td><td class='num' data-v='55.56'>55,6%</td><td><div class='meter'><span style='width:55.6%;background:#dc2626;'></span></div></td></tr><tr><td data-v='Highland Beverage Co.'><strong>Highland Beverage Co.</strong><span class='sub'>Beverages</span></td><td class='num' data-v='32'>32</td><td class='num' data-v='2986857.83'>R 2 986 858</td><td class='num' data-v='83.33'>83,3%</td><td><div class='meter'><span style='width:83.3%;background:#f59e0b;'></span></div></td></tr><tr><td data-v='Gauteng Fresh Produce'><strong>Gauteng Fresh Produce</strong><span class='sub'>Grocery &amp; Foods</span></td><td class='num' data-v='29'>29</td><td class='num' data-v='2448521.16'>R 2 448 521</td><td class='num' data-v='85.19'>85,2%</td><td><div class='meter'><span style='width:85.2%;background:#f59e0b;'></span></div></td></tr><tr><td data-v='Stationery Direct'><strong>Stationery Direct</strong><span class='sub'>Stationery</span></td><td class='num' data-v='32'>32</td><td class='num' data-v='2409556.80'>R 2 409 557</td><td class='num' data-v='83.33'>83,3%</td><td><div class='meter'><span style='width:83.3%;background:#f59e0b;'></span></div></td></tr><tr><td data-v='Personal Care Africa'><strong>Personal Care Africa</strong><span class='sub'>Personal Care</span></td><td class='num' data-v='26'>26</td><td class='num' data-v='2371075.44'>R 2 371 075</td><td class='num' data-v='80.95'>81,0%</td><td><div class='meter'><span style='width:81.0%;background:#f59e0b;'></span></div></td></tr></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Revenue by province</h2>
+      <p class="hint">Where Kamal Wholesale's customers are</p>
+      <svg viewBox="0 0 520 280" role="img" class="chart"><text x="0" y="20" class="row-label">Gauteng</text><rect x="150" y="10" width="278.0" height="14" rx="3" fill="#2563eb"><title>Gauteng: R 15 539 205,54</title></rect><text x="520" y="21" text-anchor="end" class="row-value">R 15 539 206</text><text x="0" y="54" class="row-label">KwaZulu-Natal</text><rect x="150" y="44" width="123.9" height="14" rx="3" fill="#2563eb"><title>KwaZulu-Natal: R 6 922 979,33</title></rect><text x="520" y="55" text-anchor="end" class="row-value">R 6 922 979</text><text x="0" y="88" class="row-label">Western Cape</text><rect x="150" y="78" width="114.9" height="14" rx="3" fill="#2563eb"><title>Western Cape: R 6 425 064,24</title></rect><text x="520" y="89" text-anchor="end" class="row-value">R 6 425 064</text><text x="0" y="122" class="row-label">Eastern Cape</text><rect x="150" y="112" width="58.6" height="14" rx="3" fill="#2563eb"><title>Eastern Cape: R 3 275 972,00</title></rect><text x="520" y="123" text-anchor="end" class="row-value">R 3 275 972</text><text x="0" y="156" class="row-label">Mpumalanga</text><rect x="150" y="146" width="54.0" height="14" rx="3" fill="#2563eb"><title>Mpumalanga: R 3 015 873,22</title></rect><text x="520" y="157" text-anchor="end" class="row-value">R 3 015 873</text><text x="0" y="190" class="row-label">Free State</text><rect x="150" y="180" width="42.1" height="14" rx="3" fill="#2563eb"><title>Free State: R 2 351 031,69</title></rect><text x="520" y="191" text-anchor="end" class="row-value">R 2 351 032</text><text x="0" y="224" class="row-label">Limpopo</text><rect x="150" y="214" width="41.2" height="14" rx="3" fill="#2563eb"><title>Limpopo: R 2 301 992,53</title></rect><text x="520" y="225" text-anchor="end" class="row-value">R 2 301 993</text><text x="0" y="258" class="row-label">North West</text><rect x="150" y="248" width="31.1" height="14" rx="3" fill="#2563eb"><title>North West: R 1 737 910,79</title></rect><text x="520" y="259" text-anchor="end" class="row-value">R 1 737 911</text></svg>
+    </section>
+
+    <p class="footer">
+      Snapshot generated from the EKBI database on 09/12/2026 12:13 · 48 customers ·
+      15 suppliers · 82 products ·
+      42 documents.<br>
+      This is a static view. Regenerate it with <span class="mono">python scripts/build_static_dashboard.py</span>.
+    </p>
+  </main>
+  <script>
+    (function () {
+      "use strict";
+
+      /* ---- 1. Monthly chart range: all / last 12 / last 6 ------------- */
+      document.querySelectorAll("[data-range]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          document.querySelectorAll("[data-range]").forEach(function (b) {
+            b.classList.toggle("active", b === button);
+          });
+          ["all", "12", "6"].forEach(function (range) {
+            var panel = document.getElementById("range-" + range);
+            if (panel) panel.classList.toggle("hidden", range !== button.dataset.range);
+          });
+        });
+      });
+
+      /* ---- 2. Category chips: click to isolate one category ---------- */
+      var chips = Array.prototype.slice.call(document.querySelectorAll("#cat-chips .chip"));
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var alreadyActive = chip.classList.contains("active") && chips.filter(function (c) {
+            return c.classList.contains("active");
+          }).length === 1;
+          chips.forEach(function (c) { c.classList.remove("active"); });
+          var rows = document.querySelectorAll("g[data-cat]");
+          if (alreadyActive) {
+            chips.forEach(function (c) { c.classList.add("active"); });
+            rows.forEach(function (row) { row.style.display = ""; });
+            return;
+          }
+          chip.classList.add("active");
+          rows.forEach(function (row) {
+            row.style.display = row.getAttribute("data-cat") === chip.dataset.cat ? "" : "none";
+          });
+        });
+      });
+
+      /* ---- 3. Sortable tables --------------------------------------- */
+      document.querySelectorAll("th.sortable").forEach(function (header) {
+        header.addEventListener("click", function () {
+          var table = header.closest("table");
+          var index = Array.prototype.indexOf.call(header.parentNode.children, header);
+          var body = table.querySelector("tbody");
+          if (!body) return;
+          var rows = Array.prototype.slice.call(body.querySelectorAll("tr"));
+          var ascending = !header.classList.contains("asc");
+          rows.sort(function (a, b) {
+            var av = a.children[index] ? a.children[index].getAttribute("data-v") : "";
+            var bv = b.children[index] ? b.children[index].getAttribute("data-v") : "";
+            var an = parseFloat(av), bn = parseFloat(bv);
+            if (!isNaN(an) && !isNaN(bn)) return ascending ? an - bn : bn - an;
+            return ascending ? String(av).localeCompare(String(bv))
+                             : String(bv).localeCompare(String(av));
+          });
+          rows.forEach(function (row) { body.appendChild(row); });
+          table.querySelectorAll("th.sortable").forEach(function (th) {
+            th.classList.remove("asc", "desc");
+          });
+          header.classList.add(ascending ? "asc" : "desc");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

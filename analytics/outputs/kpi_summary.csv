@@ -1,0 +1,12 @@
+metric,value,basis
+Revenue (ex-VAT),41570029.339999996,SUM of completed sales subtotals
+Revenue (incl. VAT),47805534.16,SUM of completed sales totals
+Cost of goods sold,29621810.79,General ledger COGS
+Gross profit,11948218.549999997,Revenue - COGS
+Operating expenses,9188652.36,All expenses excluding COGS
+Net profit,2759566.1899999976,Gross profit - operating expenses
+Gross margin %,28.74,Gross profit / revenue
+Net margin %,6.64,Net profit / revenue
+Completed orders,10256.0,Count of completed sales
+Units sold,811810.0,SUM of sale line quantities
+Inventory value (cost),2025016.5359999998,Stock on hand x cost price

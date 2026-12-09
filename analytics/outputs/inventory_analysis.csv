@@ -1,0 +1,188 @@
+inventory_id,product_id,warehouse_location,quantity_on_hand,quantity_reserved,last_count_date,sku,product_name,unit_price,cost_price,reorder_level,category_name,stock_status,stock_value
+166,8,Johannesburg HQ,328.8,19.76,2026-11-14,KW-BEV-008,100% Fruit Juice Blend 2 Litre,39.99,28.5,81,Beverages,In Stock,9370.8
+123,73,Johannesburg HQ,326.83,1.48,2026-11-15,KW-STN-001,A4 Copier Paper 500 Sheets,69.99,52.0,100,Stationery,In Stock,16995.16
+124,73,Gauteng Warehouse,326.83,0.58,2026-11-11,KW-STN-001,A4 Copier Paper 500 Sheets,69.99,52.0,100,Stationery,In Stock,16995.16
+10,21,Gauteng Warehouse,284.42,2.23,2026-11-17,KW-FDS-001,Ace Maize Meal 5kg,64.99,49.0,159,Grocery & Foods,In Stock,13936.58
+11,21,KZN Warehouse,284.42,9.38,2026-11-21,KW-FDS-001,Ace Maize Meal 5kg,64.99,49.0,159,Grocery & Foods,In Stock,13936.58
+12,21,Western Cape Warehouse,284.42,16.53,2026-11-10,KW-FDS-001,Ace Maize Meal 5kg,64.99,49.0,159,Grocery & Foods,In Stock,13936.58
+78,26,Gauteng Warehouse,220.91,7.42,2026-11-22,KW-FDS-006,All Gold Tomato Sauce 700g,32.99,24.5,115,Grocery & Foods,In Stock,5412.3
+79,26,KZN Warehouse,220.91,2.52,2026-11-11,KW-FDS-006,All Gold Tomato Sauce 700g,32.99,24.5,115,Grocery & Foods,In Stock,5412.3
+80,26,Western Cape Warehouse,220.91,2.34,2026-11-10,KW-FDS-006,All Gold Tomato Sauce 700g,32.99,24.5,115,Grocery & Foods,In Stock,5412.3
+151,37,Johannesburg HQ,254.17,8.78,2026-11-20,KW-HHD-005,Aluminium Foil 5m,24.99,18.0,88,Household,In Stock,4575.06
+152,37,Gauteng Warehouse,254.17,16.26,2026-11-26,KW-HHD-005,Aluminium Foil 5m,24.99,18.0,88,Household,In Stock,4575.06
+164,7,Johannesburg HQ,511.11,11.83,2026-11-20,KW-BEV-007,Appletiser 1.25 Litre,42.99,32.0,82,Beverages,In Stock,16355.52
+184,81,Johannesburg HQ,231.51,7.7,2026-11-06,KW-HLT-003,Assorted Plasters 20-pack,24.99,18.5,55,Health & Wellness,In Stock,4282.93
+167,65,Johannesburg HQ,430.49,14.56,2026-11-06,KW-BAB-005,Baby Lotion 500ml,49.99,37.5,81,Baby & Child,In Stock,16143.38
+168,64,Johannesburg HQ,346.84,9.7,2026-11-01,KW-BAB-004,Baby Soap 100g,22.99,17.0,78,Baby & Child,In Stock,5896.28
+155,66,Johannesburg HQ,323.43,13.19,2026-11-11,KW-BAB-006,Baby Wipes 80-pack,44.99,33.5,87,Baby & Child,In Stock,10834.9
+156,66,Gauteng Warehouse,323.43,8.77,2026-11-01,KW-BAB-006,Baby Wipes 80-pack,44.99,33.5,87,Baby & Child,In Stock,10834.9
+114,17,Gauteng Warehouse,233.73,6.0,2026-11-23,KW-SNK-007,Bakers Tennis Biscuits 200g,21.99,15.8,106,Snacks & Confectionery,In Stock,3692.93
+175,74,Johannesburg HQ,390.3,18.59,2026-11-03,KW-STN-002,Ballpoint Pens 10-pack,34.99,26.0,73,Stationery,In Stock,10147.8
+131,15,Johannesburg HQ,373.87,17.0,2026-11-19,KW-SNK-005,Beacon Sweeties 150g,19.99,14.2,96,Snacks & Confectionery,In Stock,5308.95
+132,15,Gauteng Warehouse,373.87,10.86,2026-11-16,KW-SNK-005,Beacon Sweeties 150g,19.99,14.2,96,Snacks & Confectionery,In Stock,5308.95
+153,6,Johannesburg HQ,254.97,12.17,2026-11-27,KW-BEV-006,Black Label 340ml (6-pack),92.99,70.5,87,Beverages,In Stock,17975.38
+154,6,Gauteng Warehouse,254.97,14.58,2026-11-23,KW-BEV-006,Black Label 340ml (6-pack),92.99,70.5,87,Beverages,In Stock,17975.38
+86,50,Gauteng Warehouse,212.47,7.72,2026-11-15,KW-CLN-008,Black Refuse Bags 50-pack,49.99,37.0,113,Cleaning,In Stock,7861.39
+87,50,KZN Warehouse,212.47,4.35,2026-11-08,KW-CLN-008,Black Refuse Bags 50-pack,49.99,37.0,113,Cleaning,In Stock,7861.39
+88,50,Western Cape Warehouse,212.47,11.84,2026-11-20,KW-CLN-008,Black Refuse Bags 50-pack,49.99,37.0,113,Cleaning,In Stock,7861.39
+94,45,Gauteng Warehouse,142.25,10.85,2026-11-28,KW-CLN-003,Bleach 5 Litre,69.99,52.0,111,Cleaning,In Stock,7397.0
+95,45,KZN Warehouse,142.25,5.27,2026-11-03,KW-CLN-003,Bleach 5 Litre,69.99,52.0,111,Cleaning,In Stock,7397.0
+96,45,Western Cape Warehouse,142.25,2.48,2026-11-09,KW-CLN-003,Bleach 5 Litre,69.99,52.0,111,Cleaning,In Stock,7397.0
+105,9,Johannesburg HQ,275.27,7.66,2026-11-20,KW-BEV-009,Bonaqua 500ml (24-pack),119.99,88.0,109,Beverages,In Stock,24223.76
+106,9,Gauteng Warehouse,275.27,9.91,2026-11-27,KW-BEV-009,Bonaqua 500ml (24-pack),119.99,88.0,109,Beverages,In Stock,24223.76
+37,14,Johannesburg HQ,188.05,2.29,2026-11-26,KW-SNK-004,Cadbury Dairy Milk 90g,24.99,18.5,135,Snacks & Confectionery,In Stock,3478.92
+38,14,Gauteng Warehouse,188.05,9.47,2026-11-04,KW-SNK-004,Cadbury Dairy Milk 90g,24.99,18.5,135,Snacks & Confectionery,In Stock,3478.92
+39,14,KZN Warehouse,188.05,5.91,2026-11-15,KW-SNK-004,Cadbury Dairy Milk 90g,24.99,18.5,135,Snacks & Confectionery,In Stock,3478.92
+40,14,Western Cape Warehouse,188.05,10.6,2026-11-17,KW-SNK-004,Cadbury Dairy Milk 90g,24.99,18.5,135,Snacks & Confectionery,In Stock,3478.92
+115,5,Johannesburg HQ,429.82,15.0,2026-11-16,KW-BEV-005,Castle Lager 340ml (6-pack),89.99,68.0,106,Beverages,In Stock,29227.76
+116,5,Gauteng Warehouse,429.82,15.2,2026-11-08,KW-BEV-005,Castle Lager 340ml (6-pack),89.99,68.0,106,Beverages,In Stock,29227.76
+157,69,Johannesburg HQ,171.37,10.94,2026-11-28,KW-PET-003,Cat Food 7kg,199.99,152.0,84,Pet Care,In Stock,26048.24
+158,69,Gauteng Warehouse,171.37,0.38,2026-11-26,KW-PET-003,Cat Food 7kg,199.99,152.0,84,Pet Care,In Stock,26048.24
+165,70,Johannesburg HQ,328.71,16.38,2026-11-08,KW-PET-004,Cat Litter 10kg,89.99,68.0,81,Pet Care,In Stock,22352.28
+127,38,Johannesburg HQ,230.8,17.18,2026-11-23,KW-HHD-006,Cling Wrap 20m,29.99,22.0,98,Household,In Stock,5077.6
+128,38,Gauteng Warehouse,230.8,8.52,2026-11-18,KW-HHD-006,Cling Wrap 20m,29.99,22.0,98,Household,In Stock,5077.6
+73,2,Johannesburg HQ,207.92,4.82,2026-11-09,KW-BEV-002,Coca-Cola 2 Litre,29.99,21.5,117,Beverages,In Stock,4470.28
+74,2,Gauteng Warehouse,207.92,7.97,2026-11-26,KW-BEV-002,Coca-Cola 2 Litre,29.99,21.5,117,Beverages,In Stock,4470.28
+75,2,KZN Warehouse,207.92,3.34,2026-11-03,KW-BEV-002,Coca-Cola 2 Litre,29.99,21.5,117,Beverages,In Stock,4470.28
+76,2,Western Cape Warehouse,207.92,13.04,2026-11-24,KW-BEV-002,Coca-Cola 2 Litre,29.99,21.5,117,Beverages,In Stock,4470.28
+26,1,Gauteng Warehouse,286.48,14.02,2026-11-21,KW-BEV-001,Coca-Cola 340ml Can,12.5,8.95,141,Beverages,In Stock,2564.0
+27,1,KZN Warehouse,286.48,2.08,2026-11-12,KW-BEV-001,Coca-Cola 340ml Can,12.5,8.95,141,Beverages,In Stock,2564.0
+28,1,Western Cape Warehouse,286.48,6.22,2026-11-18,KW-BEV-001,Coca-Cola 340ml Can,12.5,8.95,141,Beverages,In Stock,2564.0
+41,54,Johannesburg HQ,192.14,1.99,2026-11-04,KW-PC-004,Colgate Toothpaste 100ml,34.99,26.0,133,Personal Care,In Stock,4995.64
+42,54,Gauteng Warehouse,192.14,6.16,2026-11-22,KW-PC-004,Colgate Toothpaste 100ml,34.99,26.0,133,Personal Care,In Stock,4995.64
+43,54,KZN Warehouse,192.14,13.07,2026-11-20,KW-PC-004,Colgate Toothpaste 100ml,34.99,26.0,133,Personal Care,In Stock,4995.64
+44,54,Western Cape Warehouse,192.14,15.06,2026-11-04,KW-PC-004,Colgate Toothpaste 100ml,34.99,26.0,133,Personal Care,In Stock,4995.64
+181,78,Johannesburg HQ,204.2,15.52,2026-11-23,KW-STN-006,DL Envelopes 100-pack,49.99,37.0,65,Stationery,In Stock,7555.4
+147,48,Johannesburg HQ,255.49,5.53,2026-11-18,KW-CLN-006,Dishwashing Liquid 5 Litre,89.99,67.0,89,Cleaning,In Stock,17117.83
+148,48,Gauteng Warehouse,255.49,8.71,2026-11-19,KW-CLN-006,Dishwashing Liquid 5 Litre,89.99,67.0,89,Cleaning,In Stock,17117.83
+53,39,Johannesburg HQ,180.67,11.8,2026-11-11,KW-HHD-007,Dishwashing Liquid 750ml,27.99,20.0,127,Household,In Stock,3613.4
+54,39,Gauteng Warehouse,180.67,2.99,2026-11-11,KW-HHD-007,Dishwashing Liquid 750ml,27.99,20.0,127,Household,In Stock,3613.4
+55,39,KZN Warehouse,180.67,13.74,2026-11-18,KW-HHD-007,Dishwashing Liquid 750ml,27.99,20.0,127,Household,In Stock,3613.4
+56,39,Western Cape Warehouse,180.67,13.42,2026-11-08,KW-HHD-007,Dishwashing Liquid 750ml,27.99,20.0,127,Household,In Stock,3613.4
+185,71,Johannesburg HQ,299.37,8.2,2026-11-18,KW-PET-005,Dog Chew Bones 5-pack,59.99,45.0,53,Pet Care,In Stock,13471.65
+125,67,Johannesburg HQ,296.67,12.0,2026-11-03,KW-PET-001,Dog Food 10kg,159.99,121.0,98,Pet Care,In Stock,35897.07
+126,67,Gauteng Warehouse,296.67,6.2,2026-11-18,KW-PET-001,Dog Food 10kg,159.99,121.0,98,Pet Care,In Stock,35897.07
+49,35,Johannesburg HQ,223.69,8.32,2026-11-12,KW-HHD-003,Domestos 750ml,34.99,25.5,129,Household,In Stock,5704.1
+50,35,Gauteng Warehouse,223.69,4.63,2026-11-01,KW-HHD-003,Domestos 750ml,34.99,25.5,129,Household,In Stock,5704.1
+51,35,KZN Warehouse,223.69,9.71,2026-11-27,KW-HHD-003,Domestos 750ml,34.99,25.5,129,Household,In Stock,5704.1
+52,35,Western Cape Warehouse,223.69,0.57,2026-11-16,KW-HHD-003,Domestos 750ml,34.99,25.5,129,Household,In Stock,5704.1
+178,75,Johannesburg HQ,420.68,9.26,2026-11-03,KW-STN-003,Exercise Books 72-page 10-pack,79.99,60.0,71,Stationery,In Stock,25240.8
+144,3,Gauteng Warehouse,284.16,1.16,2026-11-04,KW-BEV-003,Fanta Orange 2 Litre,28.99,20.75,91,Beverages,In Stock,5896.32
+81,10,Johannesburg HQ,234.65,12.48,2026-11-09,KW-BEV-010,Five Roses Tea 100 Teabags,54.99,41.0,115,Beverages,In Stock,9620.65
+82,10,Gauteng Warehouse,234.65,7.97,2026-11-18,KW-BEV-010,Five Roses Tea 100 Teabags,54.99,41.0,115,Beverages,In Stock,9620.65
+83,10,KZN Warehouse,234.65,6.88,2026-11-14,KW-BEV-010,Five Roses Tea 100 Teabags,54.99,41.0,115,Beverages,In Stock,9620.65
+84,10,Western Cape Warehouse,234.65,9.75,2026-11-17,KW-BEV-010,Five Roses Tea 100 Teabags,54.99,41.0,115,Beverages,In Stock,9620.65
+170,46,Johannesburg HQ,287.13,13.14,2026-11-20,KW-CLN-004,Floor Polish 5 Litre,99.99,75.0,77,Cleaning,In Stock,21534.75
+176,57,Johannesburg HQ,316.51,11.71,2026-11-13,KW-PC-007,Gillette Razor 2-pack,89.99,68.0,72,Personal Care,In Stock,21522.68
+174,60,Johannesburg HQ,300.38,1.59,2026-11-12,KW-PC-010,Glycerine Soap 6-pack,39.99,29.5,74,Personal Care,In Stock,8861.21
+169,82,Johannesburg HQ,476.08,14.6,2026-11-09,KW-HLT-004,Hand Sanitiser 500ml,39.99,29.5,77,Health & Wellness,In Stock,14044.36
+61,34,Johannesburg HQ,317.15,11.28,2026-11-25,KW-HHD-002,Handy Andy 750ml,32.99,24.0,124,Household,In Stock,7611.6
+62,34,Gauteng Warehouse,317.15,14.03,2026-11-10,KW-HHD-002,Handy Andy 750ml,32.99,24.0,124,Household,In Stock,7611.6
+63,34,KZN Warehouse,317.15,3.35,2026-11-22,KW-HHD-002,Handy Andy 750ml,32.99,24.0,124,Household,In Stock,7611.6
+64,34,Western Cape Warehouse,317.15,6.05,2026-11-14,KW-HHD-002,Handy Andy 750ml,32.99,24.0,124,Household,In Stock,7611.6
+129,53,Johannesburg HQ,281.76,8.63,2026-11-22,KW-PC-003,Head & Shoulders Shampoo 400ml,79.99,60.0,97,Personal Care,In Stock,16905.6
+130,53,Gauteng Warehouse,281.76,12.04,2026-11-18,KW-PC-003,Head & Shoulders Shampoo 400ml,79.99,60.0,97,Personal Care,In Stock,16905.6
+183,76,Johannesburg HQ,216.37,15.14,2026-11-26,KW-STN-004,Highlighters 4-pack,39.99,29.5,56,Stationery,In Stock,6382.92
+173,30,Johannesburg HQ,317.95,1.1,2026-11-15,KW-FDS-010,Ina Paarman Braai Spice 200g,44.99,33.0,74,Grocery & Foods,In Stock,10492.35
+172,63,Johannesburg HQ,271.17,18.51,2026-11-22,KW-BAB-003,Infant Formula Stage 1 400g,179.99,138.0,75,Baby & Child,In Stock,37421.46
+5,22,Johannesburg HQ,216.98,10.41,2026-11-18,KW-FDS-002,Iwisa Maize Meal 5kg,69.99,53.0,161,Grocery & Foods,In Stock,11499.94
+6,22,Gauteng Warehouse,216.98,15.15,2026-11-10,KW-FDS-002,Iwisa Maize Meal 5kg,69.99,53.0,161,Grocery & Foods,In Stock,11499.94
+7,22,KZN Warehouse,216.98,9.23,2026-11-20,KW-FDS-002,Iwisa Maize Meal 5kg,69.99,53.0,161,Grocery & Foods,In Stock,11499.94
+8,22,Western Cape Warehouse,216.98,11.11,2026-11-09,KW-FDS-002,Iwisa Maize Meal 5kg,69.99,53.0,161,Grocery & Foods,In Stock,11499.94
+159,19,Johannesburg HQ,239.88,5.04,2026-11-22,KW-SNK-009,Jelly Tots 150g,17.99,12.8,84,Snacks & Confectionery,In Stock,3070.46
+160,19,Gauteng Warehouse,239.88,4.72,2026-11-25,KW-SNK-009,Jelly Tots 150g,17.99,12.8,84,Snacks & Confectionery,In Stock,3070.46
+111,36,Johannesburg HQ,241.37,14.16,2026-11-13,KW-HHD-004,Jik Bleach 750ml,28.99,21.0,107,Household,In Stock,5068.77
+112,36,Gauteng Warehouse,241.37,8.22,2026-11-23,KW-HHD-004,Jik Bleach 750ml,28.99,21.0,107,Household,In Stock,5068.77
+109,27,Johannesburg HQ,386.04,7.27,2026-11-08,KW-FDS-007,Knorrox Stock Cubes 48s,26.99,19.5,107,Grocery & Foods,In Stock,7527.78
+110,27,Gauteng Warehouse,386.04,3.59,2026-11-22,KW-FDS-007,Knorrox Stock Cubes 48s,26.99,19.5,107,Grocery & Foods,In Stock,7527.78
+57,25,Johannesburg HQ,202.12,4.76,2026-11-22,KW-FDS-005,Koo Baked Beans 420g,19.99,14.5,126,Grocery & Foods,In Stock,2930.74
+58,25,Gauteng Warehouse,202.12,10.23,2026-11-24,KW-FDS-005,Koo Baked Beans 420g,19.99,14.5,126,Grocery & Foods,In Stock,2930.74
+59,25,KZN Warehouse,202.12,11.93,2026-11-03,KW-FDS-005,Koo Baked Beans 420g,19.99,14.5,126,Grocery & Foods,In Stock,2930.74
+60,25,Western Cape Warehouse,202.12,6.95,2026-11-23,KW-FDS-005,Koo Baked Beans 420g,19.99,14.5,126,Grocery & Foods,In Stock,2930.74
+46,41,Gauteng Warehouse,230.41,12.56,2026-11-10,KW-HHD-009,Laundry Powder 2kg,59.99,45.0,132,Household,In Stock,10368.45
+47,41,KZN Warehouse,230.41,10.01,2026-11-16,KW-HHD-009,Laundry Powder 2kg,59.99,45.0,132,Household,In Stock,10368.45
+48,41,Western Cape Warehouse,230.41,8.51,2026-11-22,KW-HHD-009,Laundry Powder 2kg,59.99,45.0,132,Household,In Stock,10368.45
+33,12,Johannesburg HQ,280.63,3.98,2026-11-25,KW-SNK-002,Lay's Chips 125g,12.49,8.6,136,Snacks & Confectionery,In Stock,2413.42
+34,12,Gauteng Warehouse,280.63,7.92,2026-11-12,KW-SNK-002,Lay's Chips 125g,12.49,8.6,136,Snacks & Confectionery,In Stock,2413.42
+35,12,KZN Warehouse,280.63,2.32,2026-11-20,KW-SNK-002,Lay's Chips 125g,12.49,8.6,136,Snacks & Confectionery,In Stock,2413.42
+36,12,Western Cape Warehouse,280.63,11.92,2026-11-10,KW-SNK-002,Lay's Chips 125g,12.49,8.6,136,Snacks & Confectionery,In Stock,2413.42
+65,51,Johannesburg HQ,231.99,12.9,2026-11-20,KW-PC-001,Lux Soap Bar 175g,16.99,12.2,120,Personal Care,In Stock,2830.28
+66,51,Gauteng Warehouse,231.99,1.01,2026-11-22,KW-PC-001,Lux Soap Bar 175g,16.99,12.2,120,Personal Care,In Stock,2830.28
+67,51,KZN Warehouse,231.99,11.87,2026-11-06,KW-PC-001,Lux Soap Bar 175g,16.99,12.2,120,Personal Care,In Stock,2830.28
+68,51,Western Cape Warehouse,231.99,13.31,2026-11-01,KW-PC-001,Lux Soap Bar 175g,16.99,12.2,120,Personal Care,In Stock,2830.28
+171,18,Johannesburg HQ,401.37,0.36,2026-11-19,KW-SNK-008,Manhattan Toffee Chews 200g,18.49,13.2,75,Snacks & Confectionery,In Stock,5298.08
+179,49,Johannesburg HQ,418.5,9.41,2026-11-25,KW-CLN-007,Mop & Bucket Set,149.99,112.0,69,Cleaning,In Stock,46872.0
+149,31,Johannesburg HQ,193.68,12.19,2026-11-11,KW-FDS-011,Mrs Balls Chutney 470g,36.99,27.5,88,Grocery & Foods,In Stock,5326.2
+150,31,Gauteng Warehouse,193.68,13.79,2026-11-21,KW-FDS-011,Mrs Balls Chutney 470g,36.99,27.5,88,Grocery & Foods,In Stock,5326.2
+69,43,Johannesburg HQ,242.37,3.25,2026-11-22,KW-CLN-001,Multipurpose Cleaner 5 Litre,79.99,60.0,117,Cleaning,In Stock,14542.2
+70,43,Gauteng Warehouse,242.37,0.4,2026-11-07,KW-CLN-001,Multipurpose Cleaner 5 Litre,79.99,60.0,117,Cleaning,In Stock,14542.2
+71,43,KZN Warehouse,242.37,5.47,2026-11-13,KW-CLN-001,Multipurpose Cleaner 5 Litre,79.99,60.0,117,Cleaning,In Stock,14542.2
+72,43,Western Cape Warehouse,242.37,0.51,2026-11-23,KW-CLN-001,Multipurpose Cleaner 5 Litre,79.99,60.0,117,Cleaning,In Stock,14542.2
+180,80,Johannesburg HQ,297.02,17.39,2026-11-02,KW-HLT-002,Multivitamin 60 Capsules,129.99,99.0,67,Health & Wellness,In Stock,29404.98
+18,13,Gauteng Warehouse,301.93,11.82,2026-11-22,KW-SNK-003,NikNaks 135g,12.95,8.95,146,Snacks & Confectionery,In Stock,2702.27
+19,13,KZN Warehouse,301.93,12.53,2026-11-08,KW-SNK-003,NikNaks 135g,12.95,8.95,146,Snacks & Confectionery,In Stock,2702.27
+20,13,Western Cape Warehouse,301.93,2.94,2026-11-18,KW-SNK-003,NikNaks 135g,12.95,8.95,146,Snacks & Confectionery,In Stock,2702.27
+135,56,Johannesburg HQ,358.57,3.85,2026-11-14,KW-PC-006,Nivea Body Lotion 400ml,59.99,45.0,96,Personal Care,In Stock,16135.65
+136,56,Gauteng Warehouse,358.57,3.81,2026-11-05,KW-PC-006,Nivea Body Lotion 400ml,59.99,45.0,96,Personal Care,In Stock,16135.65
+137,16,Johannesburg HQ,292.08,7.64,2026-11-05,KW-SNK-006,Oreo Biscuits 154g,22.99,16.5,93,Snacks & Confectionery,In Stock,4819.32
+138,16,Gauteng Warehouse,292.08,8.07,2026-11-10,KW-SNK-006,Oreo Biscuits 154g,22.99,16.5,93,Snacks & Confectionery,In Stock,4819.32
+97,52,Johannesburg HQ,164.59,6.81,2026-11-02,KW-PC-002,Palmolive Shower Gel 250ml,39.99,29.0,111,Personal Care,In Stock,4773.11
+98,52,Gauteng Warehouse,164.59,0.79,2026-11-28,KW-PC-002,Palmolive Shower Gel 250ml,39.99,29.0,111,Personal Care,In Stock,4773.11
+99,52,KZN Warehouse,164.59,6.74,2026-11-25,KW-PC-002,Palmolive Shower Gel 250ml,39.99,29.0,111,Personal Care,In Stock,4773.11
+100,52,Western Cape Warehouse,164.59,10.01,2026-11-12,KW-PC-002,Palmolive Shower Gel 250ml,39.99,29.0,111,Personal Care,In Stock,4773.11
+119,61,Johannesburg HQ,408.53,9.6,2026-11-24,KW-BAB-001,Pampers Nappies Newborn 36s,199.99,152.0,102,Baby & Child,In Stock,62096.56
+120,61,Gauteng Warehouse,408.53,9.13,2026-11-20,KW-BAB-001,Pampers Nappies Newborn 36s,199.99,152.0,102,Baby & Child,In Stock,62096.56
+101,62,Johannesburg HQ,433.78,7.91,2026-11-07,KW-BAB-002,Pampers Nappies Size 4 40s,219.99,168.0,110,Baby & Child,In Stock,72875.04
+102,62,Gauteng Warehouse,433.78,12.33,2026-11-08,KW-BAB-002,Pampers Nappies Size 4 40s,219.99,168.0,110,Baby & Child,In Stock,72875.04
+186,72,Johannesburg HQ,267.23,9.96,2026-11-28,KW-PET-006,Pet Shampoo 500ml,49.99,37.5,52,Pet Care,In Stock,10021.12
+161,59,Johannesburg HQ,380.97,14.67,2026-11-02,KW-PC-009,Petroleum Jelly 250ml,34.99,26.0,84,Personal Care,In Stock,9905.22
+121,44,Johannesburg HQ,401.49,3.62,2026-11-10,KW-CLN-002,Pine Gel 5 Litre,89.99,67.0,102,Cleaning,In Stock,26899.83
+122,44,Gauteng Warehouse,401.49,10.56,2026-11-26,KW-CLN-002,Pine Gel 5 Litre,89.99,67.0,102,Cleaning,In Stock,26899.83
+177,68,Johannesburg HQ,394.69,5.73,2026-11-02,KW-PET-002,Premium Dog Food 7.5kg,189.99,145.0,71,Pet Care,In Stock,57230.05
+117,32,Johannesburg HQ,378.73,16.97,2026-11-14,KW-FDS-012,Rainbow Chicken Portions 2kg,99.99,76.0,104,Grocery & Foods,In Stock,28783.48
+118,32,Gauteng Warehouse,378.73,16.41,2026-11-23,KW-FDS-012,Rainbow Chicken Portions 2kg,99.99,76.0,104,Grocery & Foods,In Stock,28783.48
+104,58,Gauteng Warehouse,456.98,6.74,2026-11-27,KW-PC-008,Roll-On Deodorant 50ml,29.99,22.0,110,Personal Care,In Stock,10053.56
+90,28,Gauteng Warehouse,265.07,4.0,2026-11-21,KW-FDS-008,Sasko Cake Flour 2.5kg,34.99,26.0,113,Grocery & Foods,In Stock,6891.82
+91,28,KZN Warehouse,265.07,0.6,2026-11-05,KW-FDS-008,Sasko Cake Flour 2.5kg,34.99,26.0,113,Grocery & Foods,In Stock,6891.82
+92,28,Western Cape Warehouse,265.07,6.03,2026-11-25,KW-FDS-008,Sasko Cake Flour 2.5kg,34.99,26.0,113,Grocery & Foods,In Stock,6891.82
+145,40,Johannesburg HQ,376.69,16.55,2026-11-02,KW-HHD-008,Scouring Sponges 3-pack,16.99,12.0,90,Household,In Stock,4520.28
+146,40,Gauteng Warehouse,376.69,5.07,2026-11-09,KW-HHD-008,Scouring Sponges 3-pack,16.99,12.0,90,Household,In Stock,4520.28
+1,11,Johannesburg HQ,230.79,11.31,2026-11-27,KW-SNK-001,Simba Chips 125g,11.95,8.2,170,Snacks & Confectionery,In Stock,1892.48
+2,11,Gauteng Warehouse,230.79,13.1,2026-11-19,KW-SNK-001,Simba Chips 125g,11.95,8.2,170,Snacks & Confectionery,In Stock,1892.48
+3,11,KZN Warehouse,230.79,2.24,2026-11-04,KW-SNK-001,Simba Chips 125g,11.95,8.2,170,Snacks & Confectionery,In Stock,1892.48
+4,11,Western Cape Warehouse,230.79,5.97,2026-11-14,KW-SNK-001,Simba Chips 125g,11.95,8.2,170,Snacks & Confectionery,In Stock,1892.48
+141,20,Johannesburg HQ,301.33,4.88,2026-11-19,KW-SNK-010,Snickers Bar 50g,16.99,12.0,91,Snacks & Confectionery,In Stock,3615.96
+142,20,Gauteng Warehouse,301.33,2.71,2026-11-10,KW-SNK-010,Snickers Bar 50g,16.99,12.0,91,Snacks & Confectionery,In Stock,3615.96
+108,29,Gauteng Warehouse,439.18,2.42,2026-11-07,KW-FDS-009,Spekko Rice 5kg,89.99,68.0,108,Grocery & Foods,In Stock,29864.24
+163,4,Johannesburg HQ,346.41,21.22,2026-11-22,KW-BEV-004,Sprite 2 Litre,28.99,20.75,82,Beverages,In Stock,7188.01
+187,77,Johannesburg HQ,170.66,6.51,2026-11-12,KW-STN-005,Stapler & Staples Set,59.99,45.0,51,Stationery,In Stock,7679.7
+30,33,Gauteng Warehouse,236.67,6.84,2026-11-25,KW-HHD-001,Sunlight Soap Bar 250g,14.95,10.5,138,Household,In Stock,2485.04
+31,33,KZN Warehouse,236.67,9.68,2026-11-13,KW-HHD-001,Sunlight Soap Bar 250g,14.95,10.5,138,Household,In Stock,2485.04
+32,33,Western Cape Warehouse,236.67,0.29,2026-11-07,KW-HHD-001,Sunlight Soap Bar 250g,14.95,10.5,138,Household,In Stock,2485.04
+21,24,Johannesburg HQ,301.27,2.5,2026-11-05,KW-FDS-004,Tastic Rice 2kg,54.99,42.0,143,Grocery & Foods,In Stock,12653.34
+22,24,Gauteng Warehouse,301.27,0.62,2026-11-08,KW-FDS-004,Tastic Rice 2kg,54.99,42.0,143,Grocery & Foods,In Stock,12653.34
+23,24,KZN Warehouse,301.27,8.77,2026-11-21,KW-FDS-004,Tastic Rice 2kg,54.99,42.0,143,Grocery & Foods,In Stock,12653.34
+24,24,Western Cape Warehouse,301.27,14.09,2026-11-08,KW-FDS-004,Tastic Rice 2kg,54.99,42.0,143,Grocery & Foods,In Stock,12653.34
+133,47,Johannesburg HQ,299.55,1.64,2026-11-12,KW-CLN-005,Toilet Cleaner 1 Litre,34.99,26.0,96,Cleaning,In Stock,7788.3
+134,47,Gauteng Warehouse,299.55,11.58,2026-11-18,KW-CLN-005,Toilet Cleaner 1 Litre,34.99,26.0,96,Cleaning,In Stock,7788.3
+140,55,Gauteng Warehouse,206.87,4.7,2026-11-09,KW-PC-005,Toothbrush 2-pack,29.99,22.0,91,Personal Care,In Stock,4551.14
+182,79,Johannesburg HQ,330.2,10.58,2026-11-09,KW-HLT-001,Vitamin C 1000mg 30 Tablets,59.99,45.0,64,Health & Wellness,In Stock,14859.0
+14,23,Gauteng Warehouse,320.37,4.6,2026-11-26,KW-FDS-003,White Star Maize Meal 2.5kg,39.99,30.0,149,Grocery & Foods,In Stock,9611.1
+15,23,KZN Warehouse,320.37,13.3,2026-11-16,KW-FDS-003,White Star Maize Meal 2.5kg,39.99,30.0,149,Grocery & Foods,In Stock,9611.1
+16,23,Western Cape Warehouse,320.37,9.67,2026-11-21,KW-FDS-003,White Star Maize Meal 2.5kg,39.99,30.0,149,Grocery & Foods,In Stock,9611.1
+113,17,Johannesburg HQ,105.0,17.95,2026-11-20,KW-SNK-007,Bakers Tennis Biscuits 200g,21.99,15.8,106,Snacks & Confectionery,Low Stock,1659.0
+93,45,Johannesburg HQ,110.0,8.56,2026-11-19,KW-CLN-003,Bleach 5 Litre,69.99,52.0,111,Cleaning,Low Stock,5720.0
+162,42,Johannesburg HQ,81.0,16.96,2026-11-04,KW-HHD-010,Fabric Softener 2 Litre,49.99,37.5,82,Household,Low Stock,3037.5
+143,3,Johannesburg HQ,90.0,12.3,2026-11-03,KW-BEV-003,Fanta Orange 2 Litre,28.99,20.75,91,Beverages,Low Stock,1867.5
+45,41,Johannesburg HQ,131.0,3.03,2026-11-07,KW-HHD-009,Laundry Powder 2kg,59.99,45.0,132,Household,Low Stock,5895.0
+103,58,Johannesburg HQ,109.0,8.95,2026-11-11,KW-PC-008,Roll-On Deodorant 50ml,29.99,22.0,110,Personal Care,Low Stock,2398.0
+89,28,Johannesburg HQ,112.0,8.45,2026-11-13,KW-FDS-008,Sasko Cake Flour 2.5kg,34.99,26.0,113,Grocery & Foods,Low Stock,2912.0
+107,29,Johannesburg HQ,107.0,2.48,2026-11-11,KW-FDS-009,Spekko Rice 5kg,89.99,68.0,108,Grocery & Foods,Low Stock,7276.0
+29,33,Johannesburg HQ,137.0,15.08,2026-11-11,KW-HHD-001,Sunlight Soap Bar 250g,14.95,10.5,138,Household,Low Stock,1438.5
+139,55,Johannesburg HQ,90.0,15.76,2026-11-23,KW-PC-005,Toothbrush 2-pack,29.99,22.0,91,Personal Care,Low Stock,1980.0
+9,21,Johannesburg HQ,0.0,0.0,2026-11-05,KW-FDS-001,Ace Maize Meal 5kg,64.99,49.0,159,Grocery & Foods,Out of Stock,0.0
+77,26,Johannesburg HQ,0.0,0.0,2026-11-05,KW-FDS-006,All Gold Tomato Sauce 700g,32.99,24.5,115,Grocery & Foods,Out of Stock,0.0
+85,50,Johannesburg HQ,0.0,0.0,2026-11-07,KW-CLN-008,Black Refuse Bags 50-pack,49.99,37.0,113,Cleaning,Out of Stock,0.0
+25,1,Johannesburg HQ,0.0,0.0,2026-11-10,KW-BEV-001,Coca-Cola 340ml Can,12.5,8.95,141,Beverages,Out of Stock,0.0
+17,13,Johannesburg HQ,0.0,0.0,2026-11-12,KW-SNK-003,NikNaks 135g,12.95,8.95,146,Snacks & Confectionery,Out of Stock,0.0
+13,23,Johannesburg HQ,0.0,0.0,2026-11-07,KW-FDS-003,White Star Maize Meal 2.5kg,39.99,30.0,149,Grocery & Foods,Out of Stock,0.0

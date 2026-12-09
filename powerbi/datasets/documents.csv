@@ -1,0 +1,43 @@
+document_id,document_number,title,access_level,lifecycle_status,version_number,created_at,category_name,department_name,accesses
+1,DOC-2025-0001,POPIA Data Protection Policy,Public,Approved,2,2026-12-09 10:12:08,Policies,Information Technology,17
+2,DOC-2025-0002,Information Retention & Disposal Schedule,Public,Approved,1,2026-12-09 10:12:08,Policies,Information Technology,10
+3,DOC-2025-0003,Document Control Procedure,Department,Approved,2,2026-12-09 10:12:08,Procedures,Information Technology,15
+4,DOC-2025-0004,Information Security Policy,Restricted,Approved,1,2026-12-09 10:12:08,Policies,Information Technology,12
+5,DOC-2025-0005,Sales Order Processing Procedure,Department,Approved,1,2026-12-09 10:12:08,Procedures,Sales,15
+6,DOC-2025-0006,Customer Credit Policy,Department,Approved,1,2026-12-09 10:12:08,Policies,Finance,12
+7,DOC-2025-0007,Debtors Collection Procedure,Department,Approved,1,2026-12-09 10:12:08,Procedures,Finance,10
+8,DOC-2025-0008,Warehouse Stock Count Procedure,Department,Approved,1,2026-12-09 10:12:08,Procedures,Warehouse & Distribution,13
+9,DOC-2025-0009,Stock Replenishment & Reorder Procedure,Department,Approved,2,2026-12-09 10:12:08,Procedures,Warehouse & Distribution,15
+10,DOC-2025-0010,Supplier Onboarding & Vetting Policy,Department,Approved,2,2026-12-09 10:12:08,Policies,Procurement,14
+11,DOC-2025-0011,Purchase Order Approval Procedure,Department,Approved,1,2026-12-09 10:12:08,Procedures,Procurement,10
+12,DOC-2025-0012,Health & Safety Policy,Public,Approved,1,2026-12-09 10:12:08,Policies,Warehouse & Distribution,15
+13,DOC-2025-0013,Ethics & Anti-Fraud Policy,Public,Approved,2,2026-12-09 10:12:08,Policies,Human Resources,13
+14,DOC-2025-0014,Social Media & Communications Policy,Public,Approved,1,2026-12-09 10:12:08,Policies,Human Resources,15
+15,DOC-2025-0015,Leave & Attendance Policy,Department,Approved,2,2026-12-09 10:12:08,Policies,Human Resources,7
+16,DOC-2026-0001,Budget Variance Report - Q3 2026,Department,Approved,2,2026-12-09 10:12:08,Reports,Finance,11
+17,DOC-2025-0016,Budget Variance Report - Q4 2025,Department,Approved,1,2026-12-09 10:12:08,Reports,Finance,9
+18,DOC-2025-0017,Monthly Sales Performance Report - Dec 2025,Department,Approved,1,2026-12-09 10:12:08,Reports,Sales,8
+19,DOC-2026-0002,Monthly Sales Performance Report - Nov 2026,Department,Approved,1,2026-12-09 10:12:08,Reports,Sales,17
+20,DOC-2025-0018,Year-End Financial Report 2025,Restricted,Approved,1,2026-12-09 10:12:08,Reports,Finance,17
+21,DOC-2025-0019,Inventory Turnover Analysis - 2025,Department,Approved,1,2026-12-09 10:12:08,Reports,Warehouse & Distribution,5
+22,DOC-2025-0020,Supplier Performance Scorecard - 2025,Department,Approved,2,2026-12-09 10:12:08,Reports,Procurement,13
+23,DOC-2026-0003,Customer Profitability Analysis - 2026,Restricted,Approved,3,2026-12-09 10:12:08,Reports,Finance,7
+24,DOC-2026-0004,Festive Season Trading Plan 2026,Department,Draft,1,2026-12-09 10:12:08,Reports,Sales,15
+25,DOC-2025-0021,Kamal Wholesale BEE Certificate,Restricted,Approved,1,2026-12-09 10:12:08,Contracts,Human Resources,16
+26,DOC-2025-0022,Supplier Agreement - Cape Beverages,Restricted,Approved,1,2026-12-09 10:12:08,Contracts,Procurement,12
+27,DOC-2025-0023,Supplier Agreement - KZN Snack Wholesalers,Restricted,Approved,2,2026-12-09 10:12:08,Contracts,Procurement,10
+28,DOC-2025-0024,Confidentiality Agreement Template,Department,Approved,1,2026-12-09 10:12:08,Templates,Human Resources,15
+29,DOC-2025-0025,New Employee Induction Pack,Department,Approved,1,2026-12-09 10:12:08,Training,Human Resources,11
+30,DOC-2025-0026,POPIA Awareness Training Material,Public,Approved,1,2026-12-09 10:12:08,Training,Human Resources,5
+31,DOC-2025-0027,Warehouse Safety Training Material,Department,Approved,1,2026-12-09 10:12:08,Training,Warehouse & Distribution,9
+32,DOC-2025-0028,Sales Team Product Knowledge Guide,Department,Approved,1,2026-12-09 10:12:08,Training,Sales,9
+33,DOC-2026-0005,Management Meeting Minutes - Jan 2026,Department,Approved,1,2026-12-09 10:12:08,Meeting Minutes,Executive Management,15
+34,DOC-2026-0006,Management Meeting Minutes - Jun 2026,Department,Approved,2,2026-12-09 10:12:08,Meeting Minutes,Executive Management,15
+35,DOC-2026-0007,Management Meeting Minutes - Nov 2026,Department,Draft,2,2026-12-09 10:12:08,Meeting Minutes,Executive Management,12
+36,DOC-2026-0008,Departmental Meeting Minutes - Sales Q3 2026,Department,Approved,1,2026-12-09 10:12:08,Meeting Minutes,Sales,11
+37,DOC-2025-0029,Standard Purchase Order Template,Department,Approved,1,2026-12-09 10:12:08,Templates,Procurement,10
+38,DOC-2025-0030,Stock Count Sheet Template,Department,Approved,2,2026-12-09 10:12:08,Templates,Warehouse & Distribution,10
+39,DOC-2025-0031,Sales Quote Template,Department,Approved,1,2026-12-09 10:12:08,Templates,Sales,18
+40,DOC-2025-0032,Incident Report Form Template,Public,Approved,1,2026-12-09 10:12:08,Templates,Information Technology,13
+41,DOC-2025-0033,Data Quality Policy,Public,Draft,1,2026-12-09 10:12:08,Policies,Information Technology,18
+42,DOC-2025-0034,Kamal Wholesale Annual Report 2025,Public,Approved,2,2026-12-09 10:12:08,Reports,Executive Management,16

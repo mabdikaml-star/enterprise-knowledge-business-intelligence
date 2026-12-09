@@ -1,0 +1,4 @@
+
+# ---- Production server (deployment) ---------------------------------------
+# Used by Render/Railway/PythonAnywhere; not needed for local development.
+gunicorn>=21.2

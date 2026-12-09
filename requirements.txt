@@ -1,0 +1,39 @@
+# EKBI — Kamal Wholesale Ltd
+# Python dependencies for the Flask backend (Phase 4+)
+#
+# Install:  pip install -r requirements.txt
+# Python 3.11+ recommended (developed on 3.13)
+
+# ---- Web framework -------------------------------------------------------
+Flask>=3.0,<4.0
+Flask-Login>=0.6.3
+Flask-WTF>=1.2
+Flask-SQLAlchemy>=3.1
+
+# ---- Database ------------------------------------------------------------
+# SQLite works out of the box (Python standard library).
+# Uncomment ONE of these for PostgreSQL:
+# psycopg2-binary>=2.9
+# psycopg[binary]>=3.1
+
+# ---- Configuration -------------------------------------------------------
+python-dotenv>=1.0
+
+# ---- Analytics (Phase 6) --------------------------------------------------
+# Only needed to run analytics/scripts/run_analytics.py and the notebook.
+pandas>=2.0
+numpy>=1.26
+matplotlib>=3.8
+# plotly>=5.18          # optional, for interactive charts
+
+# ---- Reports (Phase 8) ----------------------------------------------------
+# Excel and PDF exports for the Reports Centre.
+openpyxl>=3.1
+reportlab>=4.0
+
+# ---- Production server (deployment) ---------------------------------------
+# Used by Render/Railway/PythonAnywhere; not needed for local development.
+gunicorn>=21.2
+
+# ---- Testing (Phase 9) ----------------------------------------------------
+pytest>=8.0
