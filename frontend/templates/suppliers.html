@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block page_id %}suppliers{% endblock %}
+{% block title %}Supplier Intelligence{% endblock %}
+{% block page_title %}Supplier Intelligence{% endblock %}
+{% block page_subtitle %}Module D · Spend, reliability and delivery performance{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h2>Supplier scorecard</h2>
+    <p id="supplier-summary-line">Loading…</p>
+  </div>
+  <span class="badge badge-blue">Purchase-order based</span>
+</div>
+
+<section class="grid grid-4 mb-1" aria-label="Supplier KPIs">
+  {{ kpi('kpi-sup-count', 'Active suppliers', 'suppliers', 'blue', 'Approved vendors') }}
+  {{ kpi('kpi-sup-spend', 'Total spend', 'coins', 'purple', 'Purchase orders') }}
+  {{ kpi('kpi-sup-ontime', 'Average on-time', 'check', 'green', 'Received orders') }}
+  {{ kpi('kpi-sup-orders', 'Purchase orders', 'reports', 'cyan', 'All statuses') }}
+</section>
+
+<section class="grid grid-2-1 mb-1">
+  <div class="card">
+    <div class="card-head">
+      <h3>Delivery performance</h3>
+      <small>On-time percentage of received orders</small>
+    </div>
+    <div class="table-wrap">
+      <table class="table table-compact">
+        <thead>
+          <tr><th>Supplier</th><th>Category</th><th class="num">Orders</th><th class="num">Spend</th><th style="width:170px;">On-time</th><th class="num">Score gap</th></tr>
+        </thead>
+        <tbody id="supplier-body"><tr><td colspan="6" class="empty-state">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>Spend by category</h3><small>Purchase value</small></div>
+    <div class="chart-box h-300" data-chart>
+      <div class="chart-loading">Loading chart…</div>
+      <canvas id="chart-supplier-category" role="img" aria-label="Doughnut chart of spend by supplier category"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h3>How the scorecard is calculated</h3>
+    <small>Methodology note</small>
+  </div>
+  <div class="grid grid-3" style="gap:1.25rem;">
+    <div>
+      <strong class="small">On-time delivery</strong>
+      <p class="small muted">A received order is on time when <span class="mono">actual_delivery_date</span> is on or before
+      <span class="mono">expected_delivery_date</span>. The percentage is calculated from the purchase orders themselves.</p>
+    </div>
+    <div>
+      <strong class="small">Score gap</strong>
+      <p class="small muted">The supplier's declared <span class="mono">reliability_score</span> minus its observed on-time
+      percentage. A positive gap means the supplier is performing worse than its stated reliability.</p>
+    </div>
+    <div>
+      <strong class="small">Total spend</strong>
+      <p class="small muted">Sum of purchase-order totals including VAT. This is the cash cost of stock, not the cost of
+      goods sold (which is recognised when stock is sold).</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/suppliers.js') }}"></script>
+{% endblock %}

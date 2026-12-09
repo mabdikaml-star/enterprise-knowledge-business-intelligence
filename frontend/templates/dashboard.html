@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block page_id %}dashboard{% endblock %}
+{% block title %}Executive Dashboard{% endblock %}
+{% block page_title %}Executive Dashboard{% endblock %}
+{% block page_subtitle %}Module A · Company-wide performance{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h2>Company performance</h2>
+    <p id="period-line">Loading the latest trading period…</p>
+  </div>
+  <div style="display:flex;gap:.5rem;align-items:center;">
+    <span class="badge badge-blue" id="scope-badge">—</span>
+    <span class="badge badge-grey" id="period-badge">—</span>
+  </div>
+</div>
+
+{# ---------------- KPI row 1 ---------------- #}
+<section class="grid grid-4 mb-1" aria-label="Headline KPIs">
+  {{ kpi('kpi-revenue', 'Revenue (ex-VAT)', 'coins', 'blue', 'Loading…') }}
+  {{ kpi('kpi-profit', 'Net profit', 'trend-up', 'green', 'Loading…') }}
+  {{ kpi('kpi-orders', 'Completed orders', 'reports', 'cyan', 'Loading…') }}
+  {{ kpi('kpi-inventory', 'Inventory value', 'inventory', 'amber', 'Loading…') }}
+</section>
+
+{# ---------------- KPI row 2 ---------------- #}
+<section class="grid grid-4 mb-1" aria-label="Secondary KPIs">
+  {{ kpi('kpi-customers', 'Active customers', 'admin', 'blue', 'Trading accounts') }}
+  {{ kpi('kpi-suppliers', 'Active suppliers', 'suppliers', 'purple', 'Approved vendors') }}
+  {{ kpi('kpi-low', 'Low-stock lines', 'warning', 'amber', 'At or below reorder level') }}
+  {{ kpi('kpi-out', 'Out of stock', 'gauge', 'red', 'Zero on hand') }}
+</section>
+
+{# ---------------- Charts row ---------------- #}
+<section class="grid grid-2-1 mb-1">
+  <div class="card">
+    <div class="card-head">
+      <h3>Income vs expenditure vs profit</h3>
+      <small id="performance-note">Monthly · ex-VAT</small>
+    </div>
+    <div class="chart-box h-300" data-chart>
+      <div class="chart-loading">Loading chart…</div>
+      <canvas id="chart-performance" role="img" aria-label="Monthly income, expenditure and profit chart"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Sales by category</h3>
+      <small>Revenue share</small>
+    </div>
+    <div class="chart-box h-300" data-chart>
+      <div class="chart-loading">Loading chart…</div>
+      <canvas id="chart-category" role="img" aria-label="Doughnut chart of revenue by product category"></canvas>
+    </div>
+  </div>
+</section>
+
+{# ---------------- Orders + alerts ---------------- #}
+<section class="grid grid-2 mb-1">
+  <div class="card">
+    <div class="card-head">
+      <h3>Orders trend</h3>
+      <small>Completed sales per month</small>
+    </div>
+    <div class="chart-box h-260" data-chart>
+      <div class="chart-loading">Loading chart…</div>
+      <canvas id="chart-orders" role="img" aria-label="Bar chart of completed orders per month"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Stock alerts</h3>
+      <a class="btn btn-sm btn-outline" href="{{ url_for('pages.inventory') }}">Open inventory</a>
+    </div>
+    <div id="alerts-list" class="table-wrap">
+      <div class="empty-state">Loading alerts…</div>
+    </div>
+  </div>
+</section>
+
+{# ---------------- Tables ---------------- #}
+<section class="grid grid-2">
+  <div class="card">
+    <div class="card-head">
+      <h3>Top products by revenue</h3>
+      <a class="btn btn-sm btn-outline" href="{{ url_for('pages.sales') }}">All sales</a>
+    </div>
+    <div class="table-wrap">
+      <table class="table table-compact">
+        <thead>
+          <tr><th>Product</th><th class="num">Units</th><th class="num">Revenue</th><th class="num">Margin</th></tr>
+        </thead>
+        <tbody id="top-products"><tr><td colspan="4" class="empty-state">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Latest trading months</h3>
+      <small>Ex-VAT</small>
+    </div>
+    <div class="table-wrap">
+      <table class="table table-compact">
+        <thead><tr><th>Month</th><th class="num">Revenue</th><th class="num">Orders</th><th class="num">MoM</th></tr></thead>
+        <tbody id="recent-months"><tr><td colspan="4" class="empty-state">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/dashboard.js') }}"></script>
+{% endblock %}

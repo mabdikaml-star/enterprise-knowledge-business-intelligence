@@ -1,0 +1,189 @@
+%% EKBI — Kamal Wholesale Ltd — Entity Relationship Diagram (Mermaid)
+%% Render: paste into https://mermaid.live  OR  view on GitHub (Markdown preview)
+%% File: database/schema/erd.mmd  |  Phase 2
+
+erDiagram
+    DEPARTMENTS ||--o{ USERS : "has"
+    DEPARTMENTS ||--o{ SALES_TRANSACTIONS : "records"
+    DEPARTMENTS ||--o{ FINANCIAL_TRANSACTIONS : "incurs"
+    DEPARTMENTS ||--o{ BUDGETS : "plans"
+    DEPARTMENTS ||--o{ DOCUMENTS : "owns"
+
+    USERS ||--o{ SALES_TRANSACTIONS : "sold_by"
+    USERS ||--o{ PURCHASE_ORDERS : "ordered_by"
+    USERS ||--o{ FINANCIAL_TRANSACTIONS : "created_by"
+    USERS ||--o{ DOCUMENTS : "owns"
+    USERS ||--o{ DOCUMENT_VERSIONS : "uploaded_by"
+    USERS ||--o{ DOCUMENT_ACCESS_LOG : "accessed"
+    USERS ||--o{ AUDIT_LOG : "performed"
+
+    CUSTOMERS ||--o{ SALES_TRANSACTIONS : "places"
+
+    SUPPLIERS ||--o{ PRODUCTS : "supplies"
+    SUPPLIERS ||--o{ PURCHASE_ORDERS : "fulfils"
+
+    PRODUCT_CATEGORIES ||--o{ PRODUCTS : "classifies"
+
+    PRODUCTS ||--o{ SALES_ITEMS : "appears_in"
+    PRODUCTS ||--o{ PURCHASE_ITEMS : "appears_in"
+    PRODUCTS ||--o{ INVENTORY : "stocked_in"
+
+    SALES_TRANSACTIONS ||--|{ SALES_ITEMS : "contains"
+    SALES_TRANSACTIONS ||--o{ FINANCIAL_TRANSACTIONS : "generates"
+
+    PURCHASE_ORDERS ||--|{ PURCHASE_ITEMS : "contains"
+    PURCHASE_ORDERS ||--o{ FINANCIAL_TRANSACTIONS : "generates"
+
+    DOCUMENT_CATEGORIES ||--o{ DOCUMENTS : "classifies"
+    DOCUMENTS ||--|{ DOCUMENT_VERSIONS : "has_versions"
+    DOCUMENTS ||--|{ DOCUMENT_ACCESS_LOG : "accessed_via"
+    DOCUMENTS ||--|{ DOCUMENT_TAG_MAP : "tagged_via"
+    DOCUMENT_TAGS ||--|{ DOCUMENT_TAG_MAP : "applied_via"
+
+    DEPARTMENTS {
+        int department_id PK
+        string department_name UK
+        string department_code UK
+        int manager_id FK
+        bool is_active
+    }
+    USERS {
+        int user_id PK
+        string employee_number UK
+        string first_name
+        string last_name
+        string email UK
+        string password_hash
+        string role
+        int department_id FK
+        bool is_active
+    }
+    CUSTOMERS {
+        int customer_id PK
+        string customer_code UK
+        string customer_name
+        string customer_type
+        string province
+        decimal credit_limit
+    }
+    SUPPLIERS {
+        int supplier_id PK
+        string supplier_code UK
+        string supplier_name
+        string category
+        int payment_terms_days
+        int average_lead_time_days
+        decimal reliability_score
+    }
+    PRODUCT_CATEGORIES {
+        int category_id PK
+        string category_name UK
+    }
+    PRODUCTS {
+        int product_id PK
+        string sku UK
+        string product_name
+        int category_id FK
+        int supplier_id FK
+        decimal unit_price
+        decimal cost_price
+        int reorder_level
+    }
+    SALES_TRANSACTIONS {
+        int sale_id PK
+        string sale_number UK
+        int customer_id FK
+        int department_id FK
+        int sold_by_user_id FK
+        date sale_date
+        string status
+        decimal total_amount
+    }
+    SALES_ITEMS {
+        int sale_item_id PK
+        int sale_id FK
+        int product_id FK
+        decimal quantity
+        decimal unit_price
+        decimal line_total
+    }
+    PURCHASE_ORDERS {
+        int purchase_order_id PK
+        string po_number UK
+        int supplier_id FK
+        int ordered_by_user_id FK
+        date order_date
+        string status
+        decimal total_amount
+    }
+    PURCHASE_ITEMS {
+        int purchase_item_id PK
+        int purchase_order_id FK
+        int product_id FK
+        decimal quantity_ordered
+        decimal quantity_received
+        decimal unit_cost
+    }
+    INVENTORY {
+        int inventory_id PK
+        int product_id FK
+        string warehouse_location
+        decimal quantity_on_hand
+    }
+    FINANCIAL_TRANSACTIONS {
+        int transaction_id PK
+        date transaction_date
+        string transaction_type
+        string category
+        decimal amount
+        int department_id FK
+    }
+    BUDGETS {
+        int budget_id PK
+        int department_id FK
+        int budget_year
+        int budget_month
+        decimal budgeted_amount
+    }
+    DOCUMENT_CATEGORIES {
+        int document_category_id PK
+        string category_name UK
+    }
+    DOCUMENTS {
+        int document_id PK
+        string document_number UK
+        string title
+        int department_id FK
+        int document_category_id FK
+        int owner_user_id FK
+        string lifecycle_status
+        int version_number
+    }
+    DOCUMENT_TAGS {
+        int tag_id PK
+        string tag_name UK
+    }
+    DOCUMENT_TAG_MAP {
+        int document_id PK "also FK"
+        int tag_id PK "also FK"
+    }
+    DOCUMENT_VERSIONS {
+        int version_id PK
+        int document_id FK
+        int version_number
+        string file_name
+    }
+    DOCUMENT_ACCESS_LOG {
+        int access_id PK
+        int document_id FK
+        int user_id FK
+        string access_type
+        timestamp accessed_at
+    }
+    AUDIT_LOG {
+        int audit_id PK
+        int user_id FK
+        string action
+        string entity_type
+        timestamp created_at
+    }

@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block page_id %}knowledge{% endblock %}
+{% block title %}Knowledge Portal{% endblock %}
+{% block page_title %}Knowledge Management Portal{% endblock %}
+{% block page_subtitle %}Module F · Governed documents, search and access control{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h2>Document library</h2>
+    <p id="knowledge-summary-line">Loading…</p>
+  </div>
+  <div class="knowledge-toolbar">
+    <span class="badge badge-blue">Versioned &amp; audited</span>
+    {% if current_user.role in ('Administrator', 'Management', 'Department Employee') %}
+    <button class="btn btn-primary" type="button" id="upload-open" data-upload>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      Upload document
+    </button>
+    {% endif %}
+  </div>
+</div>
+
+<section class="grid grid-4 mb-1" aria-label="Knowledge portal statistics">
+  {{ kpi('kpi-doc-total', 'Documents', 'knowledge', 'blue', 'In your visible scope') }}
+  {{ kpi('kpi-doc-public', 'Public access', 'check', 'green', 'Any signed-in user') }}
+  {{ kpi('kpi-doc-department', 'Department only', 'admin', 'amber', 'Same department') }}
+  {{ kpi('kpi-doc-restricted', 'Restricted', 'warning', 'red', 'Owner or Administrator') }}
+</section>
+
+<section class="card mb-1" aria-label="Search and filter the document library">
+  <div class="card-head">
+    <h3>Search the library</h3>
+    <small>Metadata and attachment text are searched together</small>
+  </div>
+
+  <div class="filter-bar">
+    <div class="field knowledge-search" style="flex:2 1 320px;">
+      <label for="doc-search">Keyword</label>
+      <input type="text" id="doc-search" name="q" placeholder="Search title, tag or file contents…" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="doc-category">Category</label>
+      <select id="doc-category" name="category_id"><option value="">All categories</option></select>
+    </div>
+    <div class="field">
+      <label for="doc-department">Department</label>
+      <select id="doc-department" name="department_id"><option value="">All departments</option></select>
+    </div>
+    <div class="field">
+      <label for="doc-access">Access level</label>
+      <select id="doc-access" name="access_level">
+        <option value="">Any access level</option>
+        <option value="Public">Public</option>
+        <option value="Department">Department</option>
+        <option value="Restricted">Restricted</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="doc-status">Status</label>
+      <select id="doc-status" name="lifecycle_status">
+        <option value="">Any status</option>
+        <option value="Draft">Draft</option>
+        <option value="Approved">Approved</option>
+        <option value="Archived">Archived</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="doc-sort">Sort by</label>
+      <select id="doc-sort" name="sort">
+        <option value="recent">Most recently updated</option>
+        <option value="title">Title A–Z</option>
+        <option value="department">Department</option>
+        <option value="retention">Retention date</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" type="button" id="doc-search-btn">Search</button>
+    <button class="btn btn-outline" type="button" id="doc-clear-btn">Clear</button>
+  </div>
+
+  <div class="chip-row" id="tag-row" aria-label="Filter by tag"></div>
+</section>
+
+<section class="card" aria-label="Search results">
+  <div class="card-head">
+    <h3>Results</h3>
+    <small id="doc-count">—</small>
+  </div>
+  <div id="doc-list" class="doc-list">
+    <div class="empty-state">Loading the document library…</div>
+  </div>
+  <div class="pager" id="doc-pager" style="margin-top:0.85rem;"></div>
+</section>
+
+<section class="grid grid-3 mt-1" aria-label="How the portal governs documents">
+  <div class="card">
+    <div class="card-head"><h3>Access levels</h3><small>Enforced on every request</small></div>
+    <p class="small muted"><strong class="small">Public</strong> — any signed-in user.<br>
+      <strong class="small">Department</strong> — members of that department, plus Management.<br>
+      <strong class="small">Restricted</strong> — the document owner or an Administrator.</p>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>Version control</h3><small>Nothing is overwritten</small></div>
+    <p class="small muted">Uploading a file for an existing document creates a new version with the
+      uploader's change notes. Earlier versions stay on record, so an audit can show exactly what
+      the policy said at the time a decision was taken.</p>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>Retention &amp; audit</h3><small>POPIA accountability</small></div>
+    <p class="small muted">Every view and download is logged with the user, timestamp and IP address.
+      Retention dates are stored per document, and documents approaching their disposal date are
+      flagged rather than silently deleted.</p>
+  </div>
+</section>
+
+{# ---------------------------- Detail drawer ---------------------------- #}
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+<aside class="drawer" id="doc-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <h3 id="drawer-title">Document</h3>
+      <span class="badge badge-grey" id="drawer-number">—</span>
+    </div>
+    <button class="drawer-close" type="button" id="drawer-close" aria-label="Close document details">✕</button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+
+{# ---------------------------- Upload modal ----------------------------- #}
+<div class="modal-backdrop" id="upload-modal" role="dialog" aria-modal="true" aria-labelledby="upload-title" aria-hidden="true">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="upload-title">Upload a document</h3>
+      <button class="drawer-close" type="button" id="upload-close" aria-label="Close upload form">✕</button>
+    </div>
+    <form id="upload-form" enctype="multipart/form-data" novalidate>
+      <div class="modal-body">
+        <div id="upload-existing-note" class="notice notice-info" style="display:none; margin-bottom:0.85rem;"></div>
+        <input type="hidden" name="document_id" id="upload-document-id" value="">
+
+        <div class="form-grid">
+          <div class="span-2">
+            <label for="up-file">File <span class="muted">(txt, md, csv, pdf, png, jpg, docx, xlsx — max 5 MB)</span></label>
+            <input type="file" name="file" id="up-file" required>
+          </div>
+          <div class="span-2">
+            <label for="up-title">Title</label>
+            <input type="text" name="title" id="up-title" maxlength="200" required placeholder="e.g. Credit Control Policy">
+          </div>
+          <div class="span-2">
+            <label for="up-description">Description</label>
+            <textarea name="description" id="up-description" maxlength="2000" placeholder="What is this document for, and who should use it?"></textarea>
+          </div>
+          <div>
+            <label for="up-department">Department</label>
+            <select name="department_id" id="up-department" required></select>
+          </div>
+          <div>
+            <label for="up-category">Category</label>
+            <select name="category_id" id="up-category" required></select>
+          </div>
+          <div>
+            <label for="up-access">Access level</label>
+            <select name="access_level" id="up-access">
+              <option value="Department">Department — same department only</option>
+              <option value="Public">Public — any signed-in user</option>
+              <option value="Restricted">Restricted — owner or Administrator</option>
+            </select>
+          </div>
+          <div>
+            <label for="up-status">Lifecycle status</label>
+            <select name="lifecycle_status" id="up-status">
+              <option value="Draft">Draft</option>
+              <option value="Approved">Approved</option>
+              <option value="Archived">Archived</option>
+            </select>
+          </div>
+          <div class="span-2">
+            <label for="up-tags">Tags <span class="muted">(comma-separated)</span></label>
+            <input type="text" name="tags" id="up-tags" placeholder="e.g. POPIA, Governance, Finance">
+          </div>
+          <div class="span-2">
+            <label for="up-notes">Change notes <span class="muted">(for a new version)</span></label>
+            <input type="text" name="change_notes" id="up-notes" maxlength="500" placeholder="What changed in this revision?">
+          </div>
+        </div>
+
+        <div id="upload-message" class="notice notice-danger" style="display:none; margin-top:0.9rem;"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" type="button" id="upload-cancel">Cancel</button>
+        <button class="btn btn-primary" type="submit" id="upload-submit">Upload document</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/knowledge.js') }}"></script>
+{% endblock %}

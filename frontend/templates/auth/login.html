@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · EKBI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+<div class="auth-body">
+  <aside class="auth-side">
+    <div class="sidebar-brand" style="border:0;padding:0;min-height:0;">
+      <span class="brand-mark">EK</span>
+      <span class="brand-text">
+        <strong>EKBI</strong>
+        <small>Kamal Wholesale Ltd</small>
+      </span>
+    </div>
+
+    <div>
+      <h2>Knowledge and intelligence,<br>in one place.</h2>
+      <p>
+        A single platform for executive dashboards, sales, inventory, supplier and
+        financial intelligence — plus a governed knowledge portal and decision support.
+      </p>
+      <ul class="auth-points">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px;color:#3b82f6;flex:0 0 auto;margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg><span>One relational source of truth across all eight modules</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px;color:#3b82f6;flex:0 0 auto;margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg><span>Role-based access with a full audit trail (POPIA aware)</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px;color:#3b82f6;flex:0 0 auto;margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg><span>ZAR formatting and South African date conventions throughout</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px;color:#3b82f6;flex:0 0 auto;margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg><span>Built with Flask, SQLAlchemy, Chart.js and Power BI</span></li>
+      </ul>
+    </div>
+
+    <div style="font-size:.72rem;color:#94a3b8;">
+      Fictional company · Portfolio project · All data is synthetic
+    </div>
+  </aside>
+
+  <main class="auth-panel">
+    <form method="post" class="auth-card" novalidate>
+      <h1>Sign in</h1>
+      <p class="muted">Use your Kamal Wholesale email address and password.</p>
+
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+      {% endif %}
+
+      {% if demo_login %}
+      <a class="btn-demo" href="{{ url_for('auth.demo_login') }}">
+        Sign in as demo Administrator — no password needed
+      </a>
+      <div class="or-line"><span>or sign in with an account</span></div>
+      {% endif %}
+
+      <label for="email">Email address</label>
+      <input type="email" id="email" name="email" value="{{ email }}" required autofocus
+             placeholder="name@kamal.co.za" autocomplete="username">
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required
+             placeholder="••••••••" autocomplete="current-password">
+
+      <label class="checkbox"><input type="checkbox" name="remember"> Remember me on this device</label>
+
+      <button type="submit" class="btn btn-primary">Sign in</button>
+
+      <div class="demo-note">
+        <strong>Demo accounts</strong>
+        <table>
+          <tr><td>Administrator</td><td>aisha.kamal@kamal.co.za</td></tr>
+          <tr><td>Management</td><td>thabo.mokoena@kamal.co.za</td></tr>
+          <tr><td>Analyst</td><td>lerato.molefe@kamal.co.za</td></tr>
+          <tr><td>Employee</td><td>naledi.khumalo@kamal.co.za</td></tr>
+        </table>
+        <div style="margin-top:.5rem;">Passwords are listed in <span class="mono">README.md</span>.</div>
+      </div>
+    </form>
+  </main>
+</div>
+</body>
+</html>

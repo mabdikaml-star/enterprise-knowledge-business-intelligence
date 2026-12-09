@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block page_id %}dss{% endblock %}
+{% block title %}Decision Support{% endblock %}
+{% block page_title %}Decision Support System{% endblock %}
+{% block page_subtitle %}Module G · Evidence-backed recommendations, not opinions{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h2>Prioritised recommendations</h2>
+    <p id="dss-summary-line">Evaluating the rule set…</p>
+  </div>
+  <span class="badge badge-purple" id="dss-period">—</span>
+</div>
+
+<section class="grid grid-4 mb-1" aria-label="Recommendation counts">
+  {{ kpi('kpi-rec-critical', 'Critical', 'warning', 'red', 'Act this week') }}
+  {{ kpi('kpi-rec-warning', 'Warnings', 'info', 'amber', 'Act this month') }}
+  {{ kpi('kpi-rec-info', 'For awareness', 'check', 'blue', 'Monitor') }}
+  {{ kpi('kpi-rec-rules', 'Rules evaluated', 'dss', 'purple', 'Transparent logic') }}
+</section>
+
+<section class="card mb-1" aria-label="Filter recommendations">
+  <div class="card-head">
+    <h3>Filter by severity</h3>
+    <small>Click a severity to narrow the list</small>
+  </div>
+  <div class="chip-row" id="dss-filters">
+    <button type="button" class="chip active" data-severity="all">All</button>
+    <button type="button" class="chip critical" data-severity="critical">Critical</button>
+    <button type="button" class="chip warning" data-severity="warning">Warnings</button>
+    <button type="button" class="chip info" data-severity="info">For awareness</button>
+  </div>
+</section>
+
+<section aria-label="Recommendations">
+  <div class="rec-list" id="rec-list">
+    <div class="empty-state">Running the decision rules…</div>
+  </div>
+</section>
+
+<section class="card mt-1" aria-label="The rulebook">
+  <div class="card-head">
+    <h3>The rulebook</h3>
+    <small>Every recommendation comes from a rule you can read</small>
+  </div>
+  <div class="table-wrap">
+    <table class="table table-compact">
+      <thead>
+        <tr><th style="width:22%;">Rule</th><th>What it tests</th><th style="width:22%;">Module</th></tr>
+      </thead>
+      <tbody id="rule-body"><tr><td colspan="3" class="empty-state">Loading…</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="grid grid-3 mt-1" aria-label="Methodology">
+  <div class="card">
+    <div class="card-head"><h3>Rules, not machine learning</h3><small>Deliberate choice</small></div>
+    <p class="small muted">Each insight is a named rule with a threshold. That makes the system
+      <em>explainable</em>: if a manager disagrees with a recommendation, they can see the exact test
+      that produced it and challenge the threshold rather than the algorithm.</p>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>Evidence first</h3><small>Numbers behind every finding</small></div>
+    <p class="small muted">A recommendation without evidence is an opinion. Each card lists the metrics
+      that triggered it, and links to the module where those numbers can be verified independently.</p>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>Decision, then record</h3><small>Accountability</small></div>
+    <p class="small muted">The DSS recommends; a person decides. Because the audit trail records who
+      downloaded which report and when, the reasoning behind a decision can be reconstructed months later.</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/dss.js') }}"></script>
+{% endblock %}

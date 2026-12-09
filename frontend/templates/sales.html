@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block page_id %}sales{% endblock %}
+{% block title %}Sales Intelligence{% endblock %}
+{% block page_title %}Sales Intelligence{% endblock %}
+{% block page_subtitle %}Module B · Revenue, products and customers{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h2>Sales performance</h2>
+    <p id="sales-period">Loading…</p>
+  </div>
+  <span class="badge badge-blue" id="sales-scope">—</span>
+</div>
+
+<section class="grid grid-4 mb-1" aria-label="Sales KPIs">
+  {{ kpi('kpi-sales-revenue', 'Revenue (ex-VAT)', 'coins', 'blue', 'Loading…') }}
+  {{ kpi('kpi-sales-orders', 'Completed orders', 'reports', 'cyan', 'Loading…') }}
+  {{ kpi('kpi-sales-units', 'Units sold', 'inventory', 'purple', 'Loading…') }}
+  {{ kpi('kpi-sales-aov', 'Average order value', 'gauge', 'green', 'Loading…') }}
+</section>
+
+<section class="grid grid-2 mb-1">
+  <div class="card">
+    <div class="card-head"><h3>Revenue trend</h3><small>Monthly · ex-VAT</small></div>
+    <div class="chart-box h-300" data-chart>
+      <div class="chart-loading">Loading chart…</div>
+      <canvas id="chart-sales-trend" role="img" aria-label="Line chart of monthly revenue"></canvas>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>Revenue by category</h3><small>All time</small></div>
+    <div class="chart-box h-300" data-chart>
+      <div class="chart-loading">Loading chart…</div>
+      <canvas id="chart-sales-category" role="img" aria-label="Bar chart of revenue by category"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="grid grid-2 mb-1">
+  <div class="card">
+    <div class="card-head"><h3>Best sellers</h3><small>Top 10 by revenue</small></div>
+    <div class="table-wrap">
+      <table class="table table-compact">
+        <thead><tr><th>#</th><th>Product</th><th class="num">Units</th><th class="num">Revenue</th><th class="num">Margin</th></tr></thead>
+        <tbody id="best-sellers"><tr><td colspan="5" class="empty-state">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>Under-performers</h3><small>Lowest revenue</small></div>
+    <div class="table-wrap">
+      <table class="table table-compact">
+        <thead><tr><th>#</th><th>Product</th><th class="num">Units</th><th class="num">Revenue</th><th class="num">Margin</th></tr></thead>
+        <tbody id="worst-sellers"><tr><td colspan="5" class="empty-state">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="grid grid-2">
+  <div class="card">
+    <div class="card-head"><h3>Top customers</h3><small>By revenue</small></div>
+    <div class="table-wrap">
+      <table class="table table-compact">
+        <thead><tr><th>Customer</th><th>Type</th><th>Province</th><th class="num">Orders</th><th class="num">Revenue</th></tr></thead>
+        <tbody id="top-customers"><tr><td colspan="5" class="empty-state">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>Order status mix</h3><small>All transactions</small></div>
+    <div class="chart-box h-260" data-chart>
+      <div class="chart-loading">Loading chart…</div>
+      <canvas id="chart-sales-status" role="img" aria-label="Doughnut chart of order status distribution"></canvas>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/sales.js') }}"></script>
+{% endblock %}

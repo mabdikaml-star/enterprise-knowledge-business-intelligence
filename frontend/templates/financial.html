@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block page_id %}financial{% endblock %}
+{% block title %}Financial Intelligence{% endblock %}
+{% block page_title %}Financial Intelligence{% endblock %}
+{% block page_subtitle %}Module E · Income, expenditure, profit and budgets{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h2>Financial performance</h2>
+    <p id="finance-summary-line">Loading…</p>
+  </div>
+  <span class="badge badge-blue">Ex-VAT · accounting basis</span>
+</div>
+
+<section class="grid grid-4 mb-1" aria-label="Financial KPIs">
+  {{ kpi('kpi-fin-income', 'Total income', 'coins', 'green', 'Revenue + other') }}
+  {{ kpi('kpi-fin-expenses', 'Total expenses', 'trend-down', 'red', 'COGS + operating') }}
+  {{ kpi('kpi-fin-result', 'Net result', 'gauge', 'blue', 'Income − expenses') }}
+  {{ kpi('kpi-fin-margin', 'Net margin', 'check', 'purple', 'Of total income') }}
+</section>
+
+<section class="grid grid-2-1 mb-1">
+  <div class="card">
+    <div class="card-head"><h3>Income vs expenditure vs profit</h3><small>Monthly · ex-VAT</small></div>
+    <div class="chart-box h-300" data-chart>
+      <div class="chart-loading">Loading chart…</div>
+      <canvas id="chart-fin-performance" role="img" aria-label="Monthly income, expenditure and profit chart"></canvas>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>Expenses by category</h3><small>All time</small></div>
+    <div class="chart-box h-300" data-chart>
+      <div class="chart-loading">Loading chart…</div>
+      <canvas id="chart-fin-expenses" role="img" aria-label="Bar chart of expenses by category"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="card mb-1">
+  <div class="card-head">
+    <h3>Budget vs actual</h3>
+    <small>Department and category · variance = actual − budget</small>
+  </div>
+  <div class="table-wrap">
+    <table class="table table-compact">
+      <thead>
+        <tr><th>Department</th><th>Category</th><th>Period</th><th class="num">Budget</th><th class="num">Actual</th><th class="num">Variance</th><th class="num">Var %</th></tr>
+      </thead>
+      <tbody id="budget-body"><tr><td colspan="7" class="empty-state">Loading…</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><h3>Income by category</h3><small>All time</small></div>
+  <div class="table-wrap">
+    <table class="table table-compact">
+      <thead><tr><th>Category</th><th class="num">Transactions</th><th class="num">Total</th></tr></thead>
+      <tbody id="income-body"><tr><td colspan="3" class="empty-state">Loading…</td></tr></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/financial.js') }}"></script>
+{% endblock %}

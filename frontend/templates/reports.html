@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block page_id %}reports{% endblock %}
+{% block title %}Reports Centre{% endblock %}
+{% block page_title %}Reports Centre{% endblock %}
+{% block page_subtitle %}Module H · One definition, three formats, one set of numbers{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h2>Available reports</h2>
+    <p id="reports-summary-line">Loading the report catalogue…</p>
+  </div>
+  <span class="badge badge-blue" id="reports-scope">—</span>
+</div>
+
+<section class="grid grid-4 mb-1" aria-label="Report centre statistics">
+  {{ kpi('kpi-rep-count', 'Reports', 'reports', 'blue', 'Available to you') }}
+  {{ kpi('kpi-rep-formats', 'Formats', 'check', 'green', 'CSV, Excel and PDF') }}
+  {{ kpi('kpi-rep-rows', 'Rows exported', 'inventory', 'purple', 'Across all reports') }}
+  {{ kpi('kpi-rep-audited', 'Downloads audited', 'audit', 'amber', 'Every export is logged') }}
+</section>
+
+<section class="report-grid" id="report-grid" aria-label="Report catalogue">
+  <div class="empty-state">Loading reports…</div>
+</section>
+
+<section class="grid grid-3 mt-1" aria-label="About the Reports Centre">
+  <div class="card">
+    <div class="card-head"><h3>Same data, three formats</h3><small>No copy-paste drift</small></div>
+    <p class="small muted">CSV, Excel and PDF are rendered from a single report definition. If a figure
+      changes in the database, all three formats change together — there is no separately maintained
+      spreadsheet to fall out of date.</p>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>Role-aware exports</h3><small>Scope follows the sign-in</small></div>
+    <p class="small muted">Department Employees export their own department's sales, financial and budget
+      reports. Inventory, supplier and document reports are company-wide, matching what those roles can
+      already see in the dashboards.</p>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>Every download is logged</h3><small>Accountability</small></div>
+    <p class="small muted">Each export writes an audit entry with the user, report, format and timestamp.
+      In an audit, "who pulled this report, and when" is a question with an answer.</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/reports.js') }}"></script>
+{% endblock %}

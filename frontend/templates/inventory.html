@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block page_id %}inventory{% endblock %}
+{% block title %}Inventory Intelligence{% endblock %}
+{% block page_title %}Inventory Intelligence{% endblock %}
+{% block page_subtitle %}Module C · Stock, reorder levels and alerts{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h2>Stock position</h2>
+    <p id="inventory-summary-line">Loading…</p>
+  </div>
+  <div style="display:flex;gap:.5rem;">
+    <span class="badge badge-amber" id="inv-low-badge">—</span>
+    <span class="badge badge-red" id="inv-out-badge">—</span>
+  </div>
+</div>
+
+<section class="grid grid-4 mb-1" aria-label="Inventory KPIs">
+  {{ kpi('kpi-inv-lines', 'Stock lines', 'inventory', 'blue', 'Product × warehouse') }}
+  {{ kpi('kpi-inv-value', 'Stock at cost', 'coins', 'purple', 'Valuation basis') }}
+  {{ kpi('kpi-inv-low', 'Low stock', 'warning', 'amber', 'At or below reorder level') }}
+  {{ kpi('kpi-inv-out', 'Out of stock', 'gauge', 'red', 'Zero on hand') }}
+</section>
+
+<section class="grid grid-2-1 mb-1">
+  <div class="card">
+    <div class="card-head"><h3>Stock by warehouse</h3><small>Units on hand</small></div>
+    <div class="chart-box h-260" data-chart>
+      <div class="chart-loading">Loading chart…</div>
+      <canvas id="chart-inv-warehouse" role="img" aria-label="Bar chart of stock units per warehouse"></canvas>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>Status split</h3><small>All stock lines</small></div>
+    <div class="chart-box h-260" data-chart>
+      <div class="chart-loading">Loading chart…</div>
+      <canvas id="chart-inv-status" role="img" aria-label="Doughnut chart of stock status"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="card mb-1">
+  <div class="card-head">
+    <h3>Stock alerts</h3>
+    <small>Products at or below their reorder level</small>
+  </div>
+  <div class="table-wrap">
+    <table class="table table-compact">
+      <thead>
+        <tr><th>Product</th><th>Category</th><th>Warehouse</th><th class="num">On hand</th><th class="num">Reorder level</th><th class="num">Shortfall</th><th>Status</th></tr>
+      </thead>
+      <tbody id="alerts-body"><tr><td colspan="7" class="empty-state">Loading…</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h3>Stock listing</h3>
+    <form class="filter-bar" id="stock-filters" style="margin:0;">
+      <div class="field">
+        <label for="filter-warehouse">Warehouse</label>
+        <select id="filter-warehouse">
+          <option value="">All warehouses</option>
+          <option>Johannesburg HQ</option>
+          <option>Gauteng Warehouse</option>
+          <option>KZN Warehouse</option>
+          <option>Western Cape Warehouse</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filter-status">Status</label>
+        <select id="filter-status">
+          <option value="">All statuses</option>
+          <option>In Stock</option>
+          <option>Low Stock</option>
+          <option>Out of Stock</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-sm" type="submit">Apply</button>
+      <button class="btn btn-outline btn-sm" type="button" id="reset-filters">Reset</button>
+    </form>
+  </div>
+  <div class="table-wrap">
+    <table class="table table-compact">
+      <thead>
+        <tr><th>SKU</th><th>Product</th><th>Category</th><th>Warehouse</th><th class="num">On hand</th><th class="num">Reserved</th><th class="num">Reorder</th><th class="num">Value</th><th>Status</th></tr>
+      </thead>
+      <tbody id="stock-body"><tr><td colspan="9" class="empty-state">Loading…</td></tr></tbody>
+    </table>
+  </div>
+  <p class="small muted mt-1" id="stock-count"></p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/inventory.js') }}"></script>
+{% endblock %}

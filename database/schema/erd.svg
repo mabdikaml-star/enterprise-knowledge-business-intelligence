@@ -1,0 +1,490 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1740" height="1194" viewBox="0 0 1740 1194" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1740" height="1194" fill="#f8fafc"/>
+<defs><marker id="dot" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="6" markerHeight="6"><circle cx="3" cy="3" r="2.4" fill="#64748b"/></marker></defs>
+<text x="40" y="44" font-size="22" font-weight="700" fill="#0f172a">EKBI — Entity Relationship Diagram</text>
+<text x="40" y="70" font-size="13" fill="#64748b">Kamal Wholesale Ltd · Phase 2 · 20 tables in 6 domains · 5 BI views (not shown) · PK = primary key · FK = foreign key · UK = unique key</text>
+<line x1="340" y1="182" x2="380" y2="192" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="344" cy="183" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="344" y="187" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="376" cy="191" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="376" y="195" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="190" y1="256" x2="190" y2="350" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="190" cy="264" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="190" y="268" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="190" cy="342" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="190" y="346" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="190" y1="256" x2="530" y2="632" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="221" cy="290" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="221" y="294" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="499" cy="598" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="499" y="602" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="340" y1="182" x2="720" y2="716" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="374" cy="230" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="374" y="234" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="686" cy="668" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="686" y="672" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="340" y1="182" x2="1400" y2="736" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="435" cy="232" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="435" y="236" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="1305" cy="686" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1305" y="690" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="380" y1="192" x2="340" y2="454" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="376" cy="216" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="376" y="220" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="344" cy="430" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="344" y="434" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="680" y1="192" x2="1060" y2="444" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="714" cy="215" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="714" y="219" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="1026" cy="421" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1026" y="425" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="680" y1="192" x2="1400" y2="736" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="745" cy="241" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="745" y="245" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="1335" cy="687" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1335" y="691" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="530" y1="276" x2="870" y2="914" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="561" cy="333" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="561" y="337" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="839" cy="857" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="839" y="861" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="530" y1="276" x2="1210" y2="914" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="591" cy="333" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="591" y="337" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="1149" cy="857" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1149" y="861" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="680" y1="192" x2="1400" y2="988" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="745" cy="264" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="745" y="268" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="1335" cy="916" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1335" y="920" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="720" y1="192" x2="340" y2="454" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="686" cy="216" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="686" y="220" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="374" cy="430" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="374" y="434" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="1060" y1="182" x2="1020" y2="454" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="1056" cy="206" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1056" y="210" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="1024" cy="430" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1024" y="434" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="1210" y1="256" x2="1210" y2="350" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="1210" cy="264" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1210" y="268" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="1210" cy="342" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1210" y="346" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="1400" y1="162" x2="1020" y2="454" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="1366" cy="188" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1366" y="192" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="1054" cy="428" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1054" y="432" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="720" y1="454" x2="680" y2="434" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="716" cy="452" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="716" y="456" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="684" cy="436" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="684" y="440" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="1020" y1="454" x2="1400" y2="434" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="1054" cy="452" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1054" y="456" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="1366" cy="436" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1366" y="440" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="720" y1="454" x2="340" y2="706" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="686" cy="477" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="686" y="481" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="374" cy="683" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="374" y="687" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="340" y1="454" x2="380" y2="434" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="344" cy="452" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="344" y="456" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="376" cy="436" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="376" y="440" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="340" y1="454" x2="380" y2="736" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="344" cy="479" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="344" y="483" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="376" cy="711" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="376" y="715" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="1360" y1="444" x2="1400" y2="434" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="1364" cy="443" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1364" y="447" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="1396" cy="435" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1396" y="439" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="1060" y1="444" x2="680" y2="736" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="1026" cy="470" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1026" y="474" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="714" cy="710" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="714" y="714" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="1400" y1="736" x2="1020" y2="988" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="1366" cy="759" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1366" y="763" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="1054" cy="965" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1054" y="969" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="1400" y1="736" x2="1360" y2="988" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="1396" cy="759" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1396" y="763" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="1364" cy="965" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1364" y="969" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="1400" y1="736" x2="680" y2="958" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="1335" cy="756" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1335" y="760" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="745" cy="938" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="745" y="942" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="340" y1="958" x2="380" y2="958" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="344" cy="958" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="344" y="962" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="376" cy="958" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="376" y="962" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<line x1="1360" y1="676" x2="1400" y2="736" stroke="#94a3b8" stroke-width="1.4" opacity="0.75"/>
+<circle cx="1364" cy="681" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1364" y="685" font-size="10" text-anchor="middle" fill="#475569">1</text>
+<circle cx="1396" cy="731" r="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+<text x="1396" y="735" font-size="10" text-anchor="middle" fill="#475569">∞</text>
+<rect x="40" y="108" width="300" height="148" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<path d="M 48 108 H 332 Q 340 108 340 116 V 142 H 40 V 116 Q 40 108 48 108 Z" fill="#2563eb"/>
+<text x="52" y="130" font-size="13.5" font-weight="700" fill="#ffffff">departments</text>
+<text x="52" y="157" font-size="9.5" font-weight="700" fill="#0f172a">PK</text>
+<text x="74" y="157" font-size="11.5" fill="#334155">department_id</text>
+<text x="328" y="157" font-size="10" text-anchor="end" fill="#94a3b8">SERIAL</text>
+<text x="52" y="177" font-size="9.5" font-weight="700" fill="#b45309">UK</text>
+<text x="74" y="177" font-size="11.5" fill="#334155">department_name</text>
+<text x="328" y="177" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(100)</text>
+<text x="52" y="197" font-size="9.5" font-weight="700" fill="#b45309">UK</text>
+<text x="74" y="197" font-size="11.5" fill="#334155">department_code</text>
+<text x="328" y="197" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(20)</text>
+<text x="52" y="217" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="74" y="217" font-size="11.5" fill="#334155">manager_id</text>
+<text x="328" y="217" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="52" y="237" font-size="11.5" fill="#334155">is_active</text>
+<text x="328" y="237" font-size="10" text-anchor="end" fill="#94a3b8">BOOLEAN</text>
+<rect x="380" y="108" width="300" height="168" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<path d="M 388 108 H 672 Q 680 108 680 116 V 142 H 380 V 116 Q 380 108 388 108 Z" fill="#2563eb"/>
+<text x="392" y="130" font-size="13.5" font-weight="700" fill="#ffffff">users</text>
+<text x="392" y="157" font-size="9.5" font-weight="700" fill="#0f172a">PK</text>
+<text x="414" y="157" font-size="11.5" fill="#334155">user_id</text>
+<text x="668" y="157" font-size="10" text-anchor="end" fill="#94a3b8">SERIAL</text>
+<text x="392" y="177" font-size="9.5" font-weight="700" fill="#b45309">UK</text>
+<text x="414" y="177" font-size="11.5" fill="#334155">employee_number</text>
+<text x="668" y="177" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(20)</text>
+<text x="392" y="197" font-size="9.5" font-weight="700" fill="#b45309">UK</text>
+<text x="414" y="197" font-size="11.5" fill="#334155">email</text>
+<text x="668" y="197" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(150)</text>
+<text x="392" y="217" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="414" y="217" font-size="11.5" fill="#334155">department_id</text>
+<text x="668" y="217" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="392" y="237" font-size="11.5" fill="#334155">role</text>
+<text x="668" y="237" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(30)</text>
+<text x="392" y="257" font-size="11.5" fill="#334155">is_active</text>
+<text x="668" y="257" font-size="10" text-anchor="end" fill="#94a3b8">BOOLEAN</text>
+<rect x="720" y="108" width="300" height="168" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<path d="M 728 108 H 1012 Q 1020 108 1020 116 V 142 H 720 V 116 Q 720 108 728 108 Z" fill="#059669"/>
+<text x="732" y="130" font-size="13.5" font-weight="700" fill="#ffffff">customers</text>
+<text x="732" y="157" font-size="9.5" font-weight="700" fill="#0f172a">PK</text>
+<text x="754" y="157" font-size="11.5" fill="#334155">customer_id</text>
+<text x="1008" y="157" font-size="10" text-anchor="end" fill="#94a3b8">SERIAL</text>
+<text x="732" y="177" font-size="9.5" font-weight="700" fill="#b45309">UK</text>
+<text x="754" y="177" font-size="11.5" fill="#334155">customer_code</text>
+<text x="1008" y="177" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(20)</text>
+<text x="732" y="197" font-size="11.5" fill="#334155">customer_name</text>
+<text x="1008" y="197" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(150)</text>
+<text x="732" y="217" font-size="11.5" fill="#334155">customer_type</text>
+<text x="1008" y="217" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(30)</text>
+<text x="732" y="237" font-size="11.5" fill="#334155">province</text>
+<text x="1008" y="237" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(50)</text>
+<text x="732" y="257" font-size="11.5" fill="#334155">credit_limit</text>
+<text x="1008" y="257" font-size="10" text-anchor="end" fill="#94a3b8">DECIMAL(12,2)</text>
+<rect x="1060" y="108" width="300" height="148" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<path d="M 1068 108 H 1352 Q 1360 108 1360 116 V 142 H 1060 V 116 Q 1060 108 1068 108 Z" fill="#059669"/>
+<text x="1072" y="130" font-size="13.5" font-weight="700" fill="#ffffff">suppliers</text>
+<text x="1072" y="157" font-size="9.5" font-weight="700" fill="#0f172a">PK</text>
+<text x="1094" y="157" font-size="11.5" fill="#334155">supplier_id</text>
+<text x="1348" y="157" font-size="10" text-anchor="end" fill="#94a3b8">SERIAL</text>
+<text x="1072" y="177" font-size="9.5" font-weight="700" fill="#b45309">UK</text>
+<text x="1094" y="177" font-size="11.5" fill="#334155">supplier_code</text>
+<text x="1348" y="177" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(20)</text>
+<text x="1072" y="197" font-size="11.5" fill="#334155">supplier_name</text>
+<text x="1348" y="197" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(150)</text>
+<text x="1072" y="217" font-size="11.5" fill="#334155">category</text>
+<text x="1348" y="217" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(50)</text>
+<text x="1072" y="237" font-size="11.5" fill="#334155">reliability_score</text>
+<text x="1348" y="237" font-size="10" text-anchor="end" fill="#94a3b8">DECIMAL(5,2)</text>
+<rect x="1400" y="108" width="300" height="108" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<path d="M 1408 108 H 1692 Q 1700 108 1700 116 V 142 H 1400 V 116 Q 1400 108 1408 108 Z" fill="#d97706"/>
+<text x="1412" y="130" font-size="13.5" font-weight="700" fill="#ffffff">product_categories</text>
+<text x="1412" y="157" font-size="9.5" font-weight="700" fill="#0f172a">PK</text>
+<text x="1434" y="157" font-size="11.5" fill="#334155">category_id</text>
+<text x="1688" y="157" font-size="10" text-anchor="end" fill="#94a3b8">SERIAL</text>
+<text x="1412" y="177" font-size="9.5" font-weight="700" fill="#b45309">UK</text>
+<text x="1434" y="177" font-size="11.5" fill="#334155">category_name</text>
+<text x="1688" y="177" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(100)</text>
+<text x="1412" y="197" font-size="11.5" fill="#334155">is_active</text>
+<text x="1688" y="197" font-size="10" text-anchor="end" fill="#94a3b8">BOOLEAN</text>
+<rect x="40" y="350" width="300" height="208" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<path d="M 48 350 H 332 Q 340 350 340 358 V 384 H 40 V 358 Q 40 350 48 350 Z" fill="#dc2626"/>
+<text x="52" y="372" font-size="13.5" font-weight="700" fill="#ffffff">sales_transactions</text>
+<text x="52" y="399" font-size="9.5" font-weight="700" fill="#0f172a">PK</text>
+<text x="74" y="399" font-size="11.5" fill="#334155">sale_id</text>
+<text x="328" y="399" font-size="10" text-anchor="end" fill="#94a3b8">SERIAL</text>
+<text x="52" y="419" font-size="9.5" font-weight="700" fill="#b45309">UK</text>
+<text x="74" y="419" font-size="11.5" fill="#334155">sale_number</text>
+<text x="328" y="419" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(30)</text>
+<text x="52" y="439" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="74" y="439" font-size="11.5" fill="#334155">customer_id</text>
+<text x="328" y="439" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="52" y="459" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="74" y="459" font-size="11.5" fill="#334155">department_id</text>
+<text x="328" y="459" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="52" y="479" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="74" y="479" font-size="11.5" fill="#334155">sold_by_user_id</text>
+<text x="328" y="479" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="52" y="499" font-size="11.5" fill="#334155">sale_date</text>
+<text x="328" y="499" font-size="10" text-anchor="end" fill="#94a3b8">DATE</text>
+<text x="52" y="519" font-size="11.5" fill="#334155">status</text>
+<text x="328" y="519" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(20)</text>
+<text x="52" y="539" font-size="11.5" fill="#334155">total_amount</text>
+<text x="328" y="539" font-size="10" text-anchor="end" fill="#94a3b8">DECIMAL(12,2)</text>
+<rect x="380" y="350" width="300" height="168" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<path d="M 388 350 H 672 Q 680 350 680 358 V 384 H 380 V 358 Q 380 350 388 350 Z" fill="#dc2626"/>
+<text x="392" y="372" font-size="13.5" font-weight="700" fill="#ffffff">sales_items</text>
+<text x="392" y="399" font-size="9.5" font-weight="700" fill="#0f172a">PK</text>
+<text x="414" y="399" font-size="11.5" fill="#334155">sale_item_id</text>
+<text x="668" y="399" font-size="10" text-anchor="end" fill="#94a3b8">SERIAL</text>
+<text x="392" y="419" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="414" y="419" font-size="11.5" fill="#334155">sale_id</text>
+<text x="668" y="419" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="392" y="439" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="414" y="439" font-size="11.5" fill="#334155">product_id</text>
+<text x="668" y="439" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="392" y="459" font-size="11.5" fill="#334155">quantity</text>
+<text x="668" y="459" font-size="10" text-anchor="end" fill="#94a3b8">DECIMAL(10,2)</text>
+<text x="392" y="479" font-size="11.5" fill="#334155">unit_price</text>
+<text x="668" y="479" font-size="10" text-anchor="end" fill="#94a3b8">DECIMAL(10,2)</text>
+<text x="392" y="499" font-size="11.5" fill="#334155">line_total</text>
+<text x="668" y="499" font-size="10" text-anchor="end" fill="#94a3b8">DECIMAL(12,2)</text>
+<rect x="720" y="350" width="300" height="208" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<path d="M 728 350 H 1012 Q 1020 350 1020 358 V 384 H 720 V 358 Q 720 350 728 350 Z" fill="#d97706"/>
+<text x="732" y="372" font-size="13.5" font-weight="700" fill="#ffffff">products</text>
+<text x="732" y="399" font-size="9.5" font-weight="700" fill="#0f172a">PK</text>
+<text x="754" y="399" font-size="11.5" fill="#334155">product_id</text>
+<text x="1008" y="399" font-size="10" text-anchor="end" fill="#94a3b8">SERIAL</text>
+<text x="732" y="419" font-size="9.5" font-weight="700" fill="#b45309">UK</text>
+<text x="754" y="419" font-size="11.5" fill="#334155">sku</text>
+<text x="1008" y="419" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(30)</text>
+<text x="732" y="439" font-size="11.5" fill="#334155">product_name</text>
+<text x="1008" y="439" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(150)</text>
+<text x="732" y="459" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="754" y="459" font-size="11.5" fill="#334155">category_id</text>
+<text x="1008" y="459" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="732" y="479" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="754" y="479" font-size="11.5" fill="#334155">supplier_id</text>
+<text x="1008" y="479" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="732" y="499" font-size="11.5" fill="#334155">unit_price</text>
+<text x="1008" y="499" font-size="10" text-anchor="end" fill="#94a3b8">DECIMAL(10,2)</text>
+<text x="732" y="519" font-size="11.5" fill="#334155">cost_price</text>
+<text x="1008" y="519" font-size="10" text-anchor="end" fill="#94a3b8">DECIMAL(10,2)</text>
+<text x="732" y="539" font-size="11.5" fill="#334155">reorder_level</text>
+<text x="1008" y="539" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<rect x="1060" y="350" width="300" height="188" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<path d="M 1068 350 H 1352 Q 1360 350 1360 358 V 384 H 1060 V 358 Q 1060 350 1068 350 Z" fill="#dc2626"/>
+<text x="1072" y="372" font-size="13.5" font-weight="700" fill="#ffffff">purchase_orders</text>
+<text x="1072" y="399" font-size="9.5" font-weight="700" fill="#0f172a">PK</text>
+<text x="1094" y="399" font-size="11.5" fill="#334155">purchase_order_id</text>
+<text x="1348" y="399" font-size="10" text-anchor="end" fill="#94a3b8">SERIAL</text>
+<text x="1072" y="419" font-size="9.5" font-weight="700" fill="#b45309">UK</text>
+<text x="1094" y="419" font-size="11.5" fill="#334155">po_number</text>
+<text x="1348" y="419" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(30)</text>
+<text x="1072" y="439" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="1094" y="439" font-size="11.5" fill="#334155">supplier_id</text>
+<text x="1348" y="439" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="1072" y="459" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="1094" y="459" font-size="11.5" fill="#334155">ordered_by_user_id</text>
+<text x="1348" y="459" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="1072" y="479" font-size="11.5" fill="#334155">order_date</text>
+<text x="1348" y="479" font-size="10" text-anchor="end" fill="#94a3b8">DATE</text>
+<text x="1072" y="499" font-size="11.5" fill="#334155">status</text>
+<text x="1348" y="499" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(20)</text>
+<text x="1072" y="519" font-size="11.5" fill="#334155">total_amount</text>
+<text x="1348" y="519" font-size="10" text-anchor="end" fill="#94a3b8">DECIMAL(12,2)</text>
+<rect x="1400" y="350" width="300" height="168" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<path d="M 1408 350 H 1692 Q 1700 350 1700 358 V 384 H 1400 V 358 Q 1400 350 1408 350 Z" fill="#dc2626"/>
+<text x="1412" y="372" font-size="13.5" font-weight="700" fill="#ffffff">purchase_items</text>
+<text x="1412" y="399" font-size="9.5" font-weight="700" fill="#0f172a">PK</text>
+<text x="1434" y="399" font-size="11.5" fill="#334155">purchase_item_id</text>
+<text x="1688" y="399" font-size="10" text-anchor="end" fill="#94a3b8">SERIAL</text>
+<text x="1412" y="419" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="1434" y="419" font-size="11.5" fill="#334155">purchase_order_id</text>
+<text x="1688" y="419" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="1412" y="439" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="1434" y="439" font-size="11.5" fill="#334155">product_id</text>
+<text x="1688" y="439" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="1412" y="459" font-size="11.5" fill="#334155">quantity_ordered</text>
+<text x="1688" y="459" font-size="10" text-anchor="end" fill="#94a3b8">DECIMAL(10,2)</text>
+<text x="1412" y="479" font-size="11.5" fill="#334155">quantity_received</text>
+<text x="1688" y="479" font-size="10" text-anchor="end" fill="#94a3b8">DECIMAL(10,2)</text>
+<text x="1412" y="499" font-size="11.5" fill="#334155">line_total</text>
+<text x="1688" y="499" font-size="10" text-anchor="end" fill="#94a3b8">DECIMAL(12,2)</text>
+<rect x="40" y="632" width="300" height="148" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<path d="M 48 632 H 332 Q 340 632 340 640 V 666 H 40 V 640 Q 40 632 48 632 Z" fill="#7c3aed"/>
+<text x="52" y="654" font-size="13.5" font-weight="700" fill="#ffffff">inventory</text>
+<text x="52" y="681" font-size="9.5" font-weight="700" fill="#0f172a">PK</text>
+<text x="74" y="681" font-size="11.5" fill="#334155">inventory_id</text>
+<text x="328" y="681" font-size="10" text-anchor="end" fill="#94a3b8">SERIAL</text>
+<text x="52" y="701" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="74" y="701" font-size="11.5" fill="#334155">product_id</text>
+<text x="328" y="701" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="52" y="721" font-size="11.5" fill="#334155">warehouse_location</text>
+<text x="328" y="721" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(50)</text>
+<text x="52" y="741" font-size="11.5" fill="#334155">quantity_on_hand</text>
+<text x="328" y="741" font-size="10" text-anchor="end" fill="#94a3b8">DECIMAL(10,2)</text>
+<text x="52" y="761" font-size="11.5" fill="#334155">quantity_reserved</text>
+<text x="328" y="761" font-size="10" text-anchor="end" fill="#94a3b8">DECIMAL(10,2)</text>
+<rect x="380" y="632" width="300" height="208" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<path d="M 388 632 H 672 Q 680 632 680 640 V 666 H 380 V 640 Q 380 632 388 632 Z" fill="#7c3aed"/>
+<text x="392" y="654" font-size="13.5" font-weight="700" fill="#ffffff">financial_transactions</text>
+<text x="392" y="681" font-size="9.5" font-weight="700" fill="#0f172a">PK</text>
+<text x="414" y="681" font-size="11.5" fill="#334155">transaction_id</text>
+<text x="668" y="681" font-size="10" text-anchor="end" fill="#94a3b8">SERIAL</text>
+<text x="392" y="701" font-size="11.5" fill="#334155">transaction_date</text>
+<text x="668" y="701" font-size="10" text-anchor="end" fill="#94a3b8">DATE</text>
+<text x="392" y="721" font-size="11.5" fill="#334155">transaction_type</text>
+<text x="668" y="721" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(10)</text>
+<text x="392" y="741" font-size="11.5" fill="#334155">category</text>
+<text x="668" y="741" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(50)</text>
+<text x="392" y="761" font-size="11.5" fill="#334155">amount</text>
+<text x="668" y="761" font-size="10" text-anchor="end" fill="#94a3b8">DECIMAL(12,2)</text>
+<text x="392" y="781" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="414" y="781" font-size="11.5" fill="#334155">department_id</text>
+<text x="668" y="781" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="392" y="801" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="414" y="801" font-size="11.5" fill="#334155">related_sale_id</text>
+<text x="668" y="801" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="392" y="821" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="414" y="821" font-size="11.5" fill="#334155">related_purchase_id</text>
+<text x="668" y="821" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<rect x="720" y="632" width="300" height="168" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<path d="M 728 632 H 1012 Q 1020 632 1020 640 V 666 H 720 V 640 Q 720 632 728 632 Z" fill="#7c3aed"/>
+<text x="732" y="654" font-size="13.5" font-weight="700" fill="#ffffff">budgets</text>
+<text x="732" y="681" font-size="9.5" font-weight="700" fill="#0f172a">PK</text>
+<text x="754" y="681" font-size="11.5" fill="#334155">budget_id</text>
+<text x="1008" y="681" font-size="10" text-anchor="end" fill="#94a3b8">SERIAL</text>
+<text x="732" y="701" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="754" y="701" font-size="11.5" fill="#334155">department_id</text>
+<text x="1008" y="701" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="732" y="721" font-size="11.5" fill="#334155">budget_year</text>
+<text x="1008" y="721" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="732" y="741" font-size="11.5" fill="#334155">budget_month</text>
+<text x="1008" y="741" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="732" y="761" font-size="11.5" fill="#334155">category</text>
+<text x="1008" y="761" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(50)</text>
+<text x="732" y="781" font-size="11.5" fill="#334155">budgeted_amount</text>
+<text x="1008" y="781" font-size="10" text-anchor="end" fill="#94a3b8">DECIMAL(12,2)</text>
+<rect x="1060" y="632" width="300" height="88" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<path d="M 1068 632 H 1352 Q 1360 632 1360 640 V 666 H 1060 V 640 Q 1060 632 1068 632 Z" fill="#0891b2"/>
+<text x="1072" y="654" font-size="13.5" font-weight="700" fill="#ffffff">document_categories</text>
+<text x="1072" y="681" font-size="9.5" font-weight="700" fill="#0f172a">PK</text>
+<text x="1094" y="681" font-size="11.5" fill="#334155">document_category_id</text>
+<text x="1348" y="681" font-size="10" text-anchor="end" fill="#94a3b8">SERIAL</text>
+<text x="1072" y="701" font-size="9.5" font-weight="700" fill="#b45309">UK</text>
+<text x="1094" y="701" font-size="11.5" fill="#334155">category_name</text>
+<text x="1348" y="701" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(100)</text>
+<rect x="1400" y="632" width="300" height="208" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<path d="M 1408 632 H 1692 Q 1700 632 1700 640 V 666 H 1400 V 640 Q 1400 632 1408 632 Z" fill="#0891b2"/>
+<text x="1412" y="654" font-size="13.5" font-weight="700" fill="#ffffff">documents</text>
+<text x="1412" y="681" font-size="9.5" font-weight="700" fill="#0f172a">PK</text>
+<text x="1434" y="681" font-size="11.5" fill="#334155">document_id</text>
+<text x="1688" y="681" font-size="10" text-anchor="end" fill="#94a3b8">SERIAL</text>
+<text x="1412" y="701" font-size="9.5" font-weight="700" fill="#b45309">UK</text>
+<text x="1434" y="701" font-size="11.5" fill="#334155">document_number</text>
+<text x="1688" y="701" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(30)</text>
+<text x="1412" y="721" font-size="11.5" fill="#334155">title</text>
+<text x="1688" y="721" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(200)</text>
+<text x="1412" y="741" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="1434" y="741" font-size="11.5" fill="#334155">department_id</text>
+<text x="1688" y="741" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="1412" y="761" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="1434" y="761" font-size="11.5" fill="#334155">document_category_id</text>
+<text x="1688" y="761" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="1412" y="781" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="1434" y="781" font-size="11.5" fill="#334155">owner_user_id</text>
+<text x="1688" y="781" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="1412" y="801" font-size="11.5" fill="#334155">version_number</text>
+<text x="1688" y="801" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="1412" y="821" font-size="11.5" fill="#334155">access_level</text>
+<text x="1688" y="821" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(20)</text>
+<rect x="40" y="914" width="300" height="88" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<path d="M 48 914 H 332 Q 340 914 340 922 V 948 H 40 V 922 Q 40 914 48 914 Z" fill="#0891b2"/>
+<text x="52" y="936" font-size="13.5" font-weight="700" fill="#ffffff">document_tags</text>
+<text x="52" y="963" font-size="9.5" font-weight="700" fill="#0f172a">PK</text>
+<text x="74" y="963" font-size="11.5" fill="#334155">tag_id</text>
+<text x="328" y="963" font-size="10" text-anchor="end" fill="#94a3b8">SERIAL</text>
+<text x="52" y="983" font-size="9.5" font-weight="700" fill="#b45309">UK</text>
+<text x="74" y="983" font-size="11.5" fill="#334155">tag_name</text>
+<text x="328" y="983" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(50)</text>
+<rect x="380" y="914" width="300" height="88" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<path d="M 388 914 H 672 Q 680 914 680 922 V 948 H 380 V 922 Q 380 914 388 914 Z" fill="#0891b2"/>
+<text x="392" y="936" font-size="13.5" font-weight="700" fill="#ffffff">document_tag_map</text>
+<text x="392" y="963" font-size="9.5" font-weight="700" fill="#0f172a">PK</text>
+<text x="414" y="963" font-size="11.5" fill="#334155">document_id</text>
+<text x="668" y="963" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="392" y="983" font-size="9.5" font-weight="700" fill="#0f172a">PK</text>
+<text x="414" y="983" font-size="11.5" fill="#334155">tag_id</text>
+<text x="668" y="983" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<rect x="720" y="914" width="300" height="148" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<path d="M 728 914 H 1012 Q 1020 914 1020 922 V 948 H 720 V 922 Q 720 914 728 914 Z" fill="#0891b2"/>
+<text x="732" y="936" font-size="13.5" font-weight="700" fill="#ffffff">document_versions</text>
+<text x="732" y="963" font-size="9.5" font-weight="700" fill="#0f172a">PK</text>
+<text x="754" y="963" font-size="11.5" fill="#334155">version_id</text>
+<text x="1008" y="963" font-size="10" text-anchor="end" fill="#94a3b8">SERIAL</text>
+<text x="732" y="983" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="754" y="983" font-size="11.5" fill="#334155">document_id</text>
+<text x="1008" y="983" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="732" y="1003" font-size="11.5" fill="#334155">version_number</text>
+<text x="1008" y="1003" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="732" y="1023" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="754" y="1023" font-size="11.5" fill="#334155">uploaded_by_user_id</text>
+<text x="1008" y="1023" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="732" y="1043" font-size="11.5" fill="#334155">change_notes</text>
+<text x="1008" y="1043" font-size="10" text-anchor="end" fill="#94a3b8">TEXT</text>
+<rect x="1060" y="914" width="300" height="148" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<path d="M 1068 914 H 1352 Q 1360 914 1360 922 V 948 H 1060 V 922 Q 1060 914 1068 914 Z" fill="#0891b2"/>
+<text x="1072" y="936" font-size="13.5" font-weight="700" fill="#ffffff">document_access_log</text>
+<text x="1072" y="963" font-size="9.5" font-weight="700" fill="#0f172a">PK</text>
+<text x="1094" y="963" font-size="11.5" fill="#334155">access_id</text>
+<text x="1348" y="963" font-size="10" text-anchor="end" fill="#94a3b8">SERIAL</text>
+<text x="1072" y="983" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="1094" y="983" font-size="11.5" fill="#334155">document_id</text>
+<text x="1348" y="983" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="1072" y="1003" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="1094" y="1003" font-size="11.5" fill="#334155">user_id</text>
+<text x="1348" y="1003" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="1072" y="1023" font-size="11.5" fill="#334155">access_type</text>
+<text x="1348" y="1023" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(20)</text>
+<text x="1072" y="1043" font-size="11.5" fill="#334155">accessed_at</text>
+<text x="1348" y="1043" font-size="10" text-anchor="end" fill="#94a3b8">TIMESTAMP</text>
+<rect x="1400" y="914" width="300" height="148" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<path d="M 1408 914 H 1692 Q 1700 914 1700 922 V 948 H 1400 V 922 Q 1400 914 1408 914 Z" fill="#0891b2"/>
+<text x="1412" y="936" font-size="13.5" font-weight="700" fill="#ffffff">audit_log</text>
+<text x="1412" y="963" font-size="9.5" font-weight="700" fill="#0f172a">PK</text>
+<text x="1434" y="963" font-size="11.5" fill="#334155">audit_id</text>
+<text x="1688" y="963" font-size="10" text-anchor="end" fill="#94a3b8">SERIAL</text>
+<text x="1412" y="983" font-size="9.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="1434" y="983" font-size="11.5" fill="#334155">user_id</text>
+<text x="1688" y="983" font-size="10" text-anchor="end" fill="#94a3b8">INTEGER</text>
+<text x="1412" y="1003" font-size="11.5" fill="#334155">action</text>
+<text x="1688" y="1003" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(50)</text>
+<text x="1412" y="1023" font-size="11.5" fill="#334155">entity_type</text>
+<text x="1688" y="1023" font-size="10" text-anchor="end" fill="#94a3b8">VARCHAR(50)</text>
+<text x="1412" y="1043" font-size="11.5" fill="#334155">created_at</text>
+<text x="1688" y="1043" font-size="10" text-anchor="end" fill="#94a3b8">TIMESTAMP</text>
+<text x="40" y="1132" font-size="12" font-weight="700" fill="#0f172a">Domains</text>
+<rect x="40" y="1144" width="12" height="12" rx="3" fill="#2563eb"/>
+<text x="58" y="1154" font-size="11.5" fill="#475569">Organisation</text>
+<rect x="166.8" y="1144" width="12" height="12" rx="3" fill="#059669"/>
+<text x="184.8" y="1154" font-size="11.5" fill="#475569">Trading partners</text>
+<rect x="319.20000000000005" y="1144" width="12" height="12" rx="3" fill="#d97706"/>
+<text x="337.20000000000005" y="1154" font-size="11.5" fill="#475569">Products</text>
+<rect x="420.40000000000003" y="1144" width="12" height="12" rx="3" fill="#dc2626"/>
+<text x="438.40000000000003" y="1154" font-size="11.5" fill="#475569">Sales &amp; Purchasing</text>
+<rect x="585.6" y="1144" width="12" height="12" rx="3" fill="#7c3aed"/>
+<text x="603.6" y="1154" font-size="11.5" fill="#475569">Inventory &amp; Finance</text>
+<rect x="757.2" y="1144" width="12" height="12" rx="3" fill="#0891b2"/>
+<text x="775.2" y="1154" font-size="11.5" fill="#475569">Knowledge &amp; Governance</text>
+</svg>

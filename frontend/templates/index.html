@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Enterprise Knowledge & Business Intelligence System — Kamal Wholesale Ltd (fictional), South Africa.">
+  <title>EKBI · Kamal Wholesale Ltd</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <style>
+    .landing { min-height: 100vh; display: flex; flex-direction: column; }
+    .landing-top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem; background: var(--navy-900); color: #fff;
+    }
+    .landing-hero {
+      padding: 4.5rem 2rem 3rem;
+      background: linear-gradient(160deg, var(--navy-900) 0%, #16233f 60%, #1e3a8a 130%);
+      color: #e2e8f0;
+    }
+    .landing-hero-inner { max-width: 1100px; margin: 0 auto; }
+    .landing-hero h1 { font-size: 2.4rem; line-height: 1.2; margin: 0 0 1rem; color: #fff; letter-spacing: -0.8px; max-width: 46rem; }
+    .landing-hero p { font-size: 1rem; color: #cbd5e1; max-width: 42rem; margin: 0 0 1.8rem; }
+    .landing-body { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem 4rem; width: 100%; }
+    .landing-body h2 { font-size: 1.15rem; margin: 0 0 1rem; }
+    .landing-cards { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1rem; }
+    .landing-cards .card { padding: 1.15rem; }
+    .landing-cards h3 { margin: 0 0 0.35rem; font-size: 0.92rem; }
+    .landing-cards p { margin: 0; font-size: 0.78rem; color: var(--muted); }
+    .landing-foot { padding: 1.25rem 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.78rem; text-align: center; }
+    @media (max-width: 900px) { .landing-cards { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 560px) {
+      .landing-cards { grid-template-columns: 1fr; }
+      .landing-hero h1 { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="landing">
+  <header class="landing-top">
+    <div class="brand">
+      <span class="brand-mark">EK</span>
+      <span class="brand-text"><strong>EKBI</strong><small>Kamal Wholesale Ltd</small></span>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('auth.login') }}">Sign in</a>
+  </header>
+
+  <section class="landing-hero">
+    <div class="landing-hero-inner">
+      <h1>Enterprise Knowledge &amp; Business Intelligence</h1>
+      <p>
+        One integrated platform for executive dashboards, sales, inventory, supplier and financial
+        intelligence — with a governed knowledge portal and decision support built on a single
+        relational source of truth.
+      </p>
+      <a class="btn btn-primary btn-lg" href="{{ url_for('auth.login') }}">Open the dashboard</a>
+    </div>
+  </section>
+
+  <main class="landing-body">
+    <h2>Eight interconnected modules</h2>
+    <div class="landing-cards">
+      <div class="card"><h3>A · Executive Dashboard</h3><p>Revenue, profit, orders and inventory value with month-on-month and year-on-year trends.</p></div>
+      <div class="card"><h3>B · Sales Intelligence</h3><p>Best and worst sellers, category mix, top customers and order status distribution.</p></div>
+      <div class="card"><h3>C · Inventory Intelligence</h3><p>Stock by warehouse, reorder levels and live low-stock and out-of-stock alerts.</p></div>
+      <div class="card"><h3>D · Supplier Intelligence</h3><p>Spend, order counts and on-time delivery performance per supplier.</p></div>
+      <div class="card"><h3>E · Financial Intelligence</h3><p>Income vs expenditure, profit and budget-versus-actual reporting.</p></div>
+      <div class="card"><h3>F · Knowledge Portal</h3><p>Versioned, tagged documents with access control and a full access log.</p></div>
+      <div class="card"><h3>G · Decision Support</h3><p>Rule-based recommendations with the evidence behind each one.</p></div>
+      <div class="card"><h3>H · Reports Centre</h3><p>Downloadable CSV, Excel and PDF reports built from live data.</p></div>
+    </div>
+  </main>
+
+  <footer class="landing-foot">
+    EKBI · Kamal Wholesale Ltd (fictional) · South Africa · Portfolio project · All data is synthetic
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block page_id %}users{% endblock %}
+{% block title %}User Management{% endblock %}
+{% block page_title %}User Management{% endblock %}
+{% block page_subtitle %}System · Accounts, roles and departments{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h2>System users</h2>
+    <p>Twelve accounts across four roles and seven departments. Passwords are stored as PBKDF2 hashes.</p>
+  </div>
+  <span class="badge badge-red">Administrator only</span>
+</div>
+
+<section class="card">
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Employee</th><th>Name</th><th>Role</th><th>Department</th><th>Status</th><th class="num">Last login</th>
+        </tr>
+      </thead>
+      <tbody id="users-body"><tr><td colspan="6" class="empty-state">Loading…</td></tr></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/users.js') }}"></script>
+{% endblock %}
