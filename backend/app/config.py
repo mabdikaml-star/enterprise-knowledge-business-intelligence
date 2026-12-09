@@ -9,6 +9,7 @@ code changes.
 """
 
 import os
+import secrets
 from datetime import timedelta
 
 from dotenv import load_dotenv
@@ -31,11 +32,41 @@ def _database_uri() -> str:
 DEFAULT_SECRET_KEY = "dev-only-change-me-in-production"
 
 
+def _secret_key() -> str:
+    """
+    Return a secret key that is stable across every worker process.
+
+    If SECRET_KEY is set in the environment it wins. Otherwise a key is generated
+    once and written to `.secret_key` in the project folder, so that all gunicorn
+    workers (and every restart) sign sessions with the same key. Without this, two
+    workers each invent their own key, sessions are rejected half the time and
+    every CSRF-protected form fails — which is exactly what happened on the first
+    deployment.
+    """
+    from_env = os.getenv("SECRET_KEY")
+    if from_env:
+        return from_env
+
+    key_file = os.path.join(BASE_DIR, ".secret_key")
+    try:
+        if os.path.exists(key_file):
+            with open(key_file, "r", encoding="utf-8") as handle:
+                stored = handle.read().strip()
+            if stored:
+                return stored
+        generated = secrets.token_hex(32)
+        with open(key_file, "w", encoding="utf-8") as handle:
+            handle.write(generated)
+        return generated
+    except OSError:
+        return DEFAULT_SECRET_KEY
+
+
 class Config:
     """Base configuration shared by every environment."""
 
     # --- Flask core -------------------------------------------------------
-    SECRET_KEY = os.getenv("SECRET_KEY", DEFAULT_SECRET_KEY)
+    SECRET_KEY = _secret_key()
 
     # --- Database ---------------------------------------------------------
     SQLALCHEMY_DATABASE_URI = _database_uri()
