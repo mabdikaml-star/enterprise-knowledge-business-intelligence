@@ -22,8 +22,7 @@ Sign in with a demo account (fictional company, seeded sample data):
 
 **Developer:** Final-year Information and Knowledge Management graduate, University of Johannesburg (UJ)  
 **Company (fictional):** Kamal Wholesale Ltd — wholesale & distribution, Johannesburg, Gauteng  
-**Status:** 🟢 All 10 phases complete — 188 tests passing, ready for review  
-**Currency / Locale:** South African Rand (ZAR, `R`), English (South Africa), dates `DD/MM/YYYY`
+
 
 ---
 
